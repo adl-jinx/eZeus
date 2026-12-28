@@ -44,7 +44,8 @@ bool eMainWindow::initialize(const eSettings& settings) {
     const auto& res = settings.fRes;
     const int w = res.width();
     const int h = res.height();
-    const auto window = SDL_CreateWindow("eZeus",
+    const char* title = SDL_getenv("EZEUS_DEV") ? "eZeus Dev" : "eZeus";
+    const auto window = SDL_CreateWindow(title,
                                          SDL_WINDOWPOS_UNDEFINED,
                                          SDL_WINDOWPOS_UNDEFINED,
                                          w, h, SDL_WINDOW_SHOWN);

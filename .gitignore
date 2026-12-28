@@ -73,3 +73,15 @@ CMakeLists.txt.user*
 *.dll
 *.exe
 
+
+# Local macOS builds and game data
+/build_*/
+/.build/
+*.app/
+*.dylib
+*.e
+/Save/
+/settings.txt
+/numbers.txt
+/Zeus_*.xml
+.DS_Store

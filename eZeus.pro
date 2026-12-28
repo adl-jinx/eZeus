@@ -15,7 +15,13 @@ win32 {
     LIBS += -LC:\Users\maury\Documents\eZeusLibs\SDL2_ttf-2.22.0\lib\x64
     LIBS += -LC:\Users\maury\Documents\eZeusLibs\SDL2_mixer-2.8.0\lib\x64
     LIBS += -LC:\Users\maury\Documents\eZeusLibs\SDL2_image-2.8.2\lib\x64
-} unix {
+} macx {
+    INCLUDEPATH += /opt/homebrew/include /opt/homebrew/include/SDL2
+    LIBS += -L/opt/homebrew/lib
+    QMAKE_CXXFLAGS_RELEASE += -O3
+}
+
+unix:!macx {
     QMAKE_CFLAGS_RELEASE -= -O2
     QMAKE_CFLAGS_RELEASE -= -O1
     QMAKE_CXXFLAGS_RELEASE -= -O2
