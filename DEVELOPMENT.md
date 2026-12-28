@@ -51,3 +51,7 @@ Review `git diff`, stage the intended source files, commit and push with
 `git push -u origin HEAD`. Open a pull request targeting the fork's
 `development` branch. Use `git fetch upstream` to check for original project
 updates and review them before merging.
+
+## Engine reference
+
+Use the [engine map](docs/ENGINE.md) to trace a feature or the [balance settings index](docs/SETTINGS.md) to find a tunable value and its C++ callers.
