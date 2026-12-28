@@ -60,19 +60,19 @@ See the [engine guide](ENGINE.md) for file precedence and testing. Regenerate wi
 | [`fish_collect_period_i`](../enumbers.cpp#L489) | int | 10000 | 1 | 1000000 | [ecollectaction.cpp](../characters/actions/ecollectaction.cpp#L69) |
 | [`fishery_boat_build_time_i`](../enumbers.cpp#L416) | int | 40000 | 1 | 1000000 | [efishery.cpp](../buildings/efishery.cpp#L32) |
 | [`fishery_unpack_time_i`](../enumbers.cpp#L417) | int | 10000 | 1 | 1000000 | [efishery.cpp](../buildings/efishery.cpp#L39) |
-| [`food_carrots_shelf_life_months_i`](../enumbers.cpp#L357) | int | 5 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L18) |
-| [`food_cheese_shelf_life_months_i`](../enumbers.cpp#L358) | int | 8 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L19) |
-| [`food_fish_shelf_life_months_i`](../enumbers.cpp#L352) | int | 2 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L13) |
-| [`food_grapes_shelf_life_months_i`](../enumbers.cpp#L355) | int | 3 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L16) |
-| [`food_meat_shelf_life_months_i`](../enumbers.cpp#L354) | int | 3 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L15) |
-| [`food_olive_oil_shelf_life_months_i`](../enumbers.cpp#L363) | int | 0 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L24) |
-| [`food_olives_shelf_life_months_i`](../enumbers.cpp#L359) | int | 8 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L20) |
-| [`food_onions_shelf_life_months_i`](../enumbers.cpp#L360) | int | 10 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L21) |
-| [`food_oranges_shelf_life_months_i`](../enumbers.cpp#L356) | int | 4 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L17) |
-| [`food_spoilage_enabled_b`](../enumbers.cpp#L351) | int | 1 | 0 | 1 | [efoodstock.cpp](../engine/efoodstock.cpp#L97), [egameboard.cpp](../engine/egameboard.cpp#L2340) |
-| [`food_urchin_shelf_life_months_i`](../enumbers.cpp#L353) | int | 2 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L14) |
-| [`food_wheat_shelf_life_months_i`](../enumbers.cpp#L361) | int | 0 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L22) |
-| [`food_wine_shelf_life_months_i`](../enumbers.cpp#L362) | int | 0 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L23) |
+| [`food_carrots_shelf_life_months_i`](../enumbers.cpp#L357) | int | 5 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L19) |
+| [`food_cheese_shelf_life_months_i`](../enumbers.cpp#L358) | int | 8 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L20) |
+| [`food_fish_shelf_life_months_i`](../enumbers.cpp#L352) | int | 2 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L14) |
+| [`food_grapes_shelf_life_months_i`](../enumbers.cpp#L355) | int | 3 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L17) |
+| [`food_meat_shelf_life_months_i`](../enumbers.cpp#L354) | int | 3 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L16) |
+| [`food_olive_oil_shelf_life_months_i`](../enumbers.cpp#L363) | int | 0 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L25) |
+| [`food_olives_shelf_life_months_i`](../enumbers.cpp#L359) | int | 8 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L21) |
+| [`food_onions_shelf_life_months_i`](../enumbers.cpp#L360) | int | 10 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L22) |
+| [`food_oranges_shelf_life_months_i`](../enumbers.cpp#L356) | int | 4 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L18) |
+| [`food_spoilage_enabled_b`](../enumbers.cpp#L351) | int | 1 | 0 | 1 | [efoodstock.cpp](../engine/efoodstock.cpp#L67), [egameboard.cpp](../engine/egameboard.cpp#L2340) |
+| [`food_urchin_shelf_life_months_i`](../enumbers.cpp#L353) | int | 2 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L15) |
+| [`food_wheat_shelf_life_months_i`](../enumbers.cpp#L361) | int | 0 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L23) |
+| [`food_wine_shelf_life_months_i`](../enumbers.cpp#L362) | int | 0 | 0 | 120 | [efoodstock.cpp](../engine/efoodstock.cpp#L24) |
 | [`friendly_god_visit_period_i`](../enumbers.cpp#L523) | int | 450 | 1 | 10000 | [eboardcity.cpp](../engine/eboardcity.cpp#L2603) |
 | [`goat_max_groom_i`](../enumbers.cpp#L406) | int | 10 | 1 | 1000 | [egoat.cpp](../characters/egoat.cpp#L8) |
 | [`god_attack_aggressive_attack_period_i`](../enumbers.cpp#L532) | int | 8000 | 1 | 1000000 | [egodattackaction.cpp](../characters/actions/egodattackaction.cpp#L32) |

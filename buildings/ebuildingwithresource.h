@@ -53,6 +53,7 @@ public:
 
     void ageFood(int days);
     eFoodStock& foodStock() { return mFood; }
+    const eFoodStock& foodStock() const { return mFood; }
     virtual int foodScale() const { return 1; }
     virtual void discardFood(eResourceType type, int amount) { take(type, amount); }
 

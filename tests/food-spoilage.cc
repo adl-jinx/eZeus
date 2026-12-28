@@ -21,6 +21,26 @@ void testFoodSpoilage() {
     cart.setBothCityIds(id);
     eFoodVendor vendor(board, id);
 
+    // Freshness describes existing stock without advancing or removing it.
+    eFoodStock overview;
+    overview.add(R::fish, 2, 50);
+    overview.add(R::fish, 2, 10);
+    overview.add(R::wheat, 3);
+    auto fresh = overview.freshness(R::fish);
+    assert(fresh.amount == 4 && fresh.percent == 50 && fresh.daysLeft == 10 && fresh.expiring == 2);
+    assert(overview.count(R::fish) == 4);
+    fresh = overview.freshness(R::wheat);
+    assert(fresh.amount == 3 && fresh.percent == 100 && fresh.daysLeft == -1 && fresh.expiring == 0);
+    assert(overview.freshness(R::meat).amount == 0);
+    eNumbers::sFoodSpoilageEnabled = 0;
+    fresh = overview.freshness(R::fish);
+    assert(fresh.paused && fresh.expiring == 0 && fresh.daysLeft == 10);
+    eNumbers::sFoodSpoilageEnabled = 1;
+    eNumbers::sShelfLifeFish = 1;
+    fresh = overview.freshness(R::fish);
+    assert(fresh.daysLeft == 0 && fresh.expiring == 4);
+    eNumbers::sShelfLifeFish = 2;
+
     // One "food" cart carries fish of age 50 and freshly produced meat.
     assert(granary.add(R::fish, 3) == 3);
     granary.ageFood(50);

@@ -112,3 +112,20 @@ On Apple Silicon run `./tests/food-spoilage.sh` after installing the Dev build.
 It uses local textures and an isolated temporary installation to test mixed
 loads, FIFO withdrawals, partial deliveries, expiration, processing inputs and
 a granary save round trip.
+
+## Granary freshness
+
+Right-click a granary and select **Freshness** above the storage list.
+Switch back to **Storage orders** to manage acceptance and capacity.
+
+- **Stock** includes the granary's overflow inventory.
+- **Fresh** is average remaining shelf life, weighted by batch quantity.
+- **Days left** counts down to the oldest batch's expiry.
+- **30d loss** counts stock due to expire within 30 simulated days if unused.
+  Yellow values identify stock at risk. Consumption and deliveries can change
+  this projection.
+
+Unlimited shelf lives display **Stable**. When spoilage is disabled, deadlines
+show **Paused** and projected losses are zero. The information window follows
+normal game pause behavior. Close it to advance the city and reopen to inspect
+changes. Hover over the column headings for explanations.

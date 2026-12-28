@@ -6,6 +6,7 @@
 #include "fileIO/ewritestream.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace {
 int months(eResourceType type) {
@@ -59,6 +60,27 @@ int eFoodStock::count(eResourceType mask) const {
     for(const auto& lot : lots)
         if(matches(lot.type, mask)) total += lot.amount;
     return total;
+}
+
+eFoodFreshness eFoodStock::freshness(eResourceType type) const {
+    eFoodFreshness result;
+    result.paused = !eNumbers::sFoodSpoilageEnabled;
+    double remaining = 0;
+    for(const auto& lot : lots) {
+        if(!matches(lot.type, type)) continue;
+        result.amount += lot.amount;
+        const int life = lifetime(lot.type);
+        if(!life) {
+            remaining += 100.0 * lot.amount;
+            continue;
+        }
+        const int days = std::max(0, life - lot.days);
+        remaining += 100.0 * lot.amount * days / life;
+        if(result.daysLeft < 0 || days < result.daysLeft) result.daysLeft = days;
+        if(!result.paused && days <= 30) result.expiring += lot.amount;
+    }
+    if(result.amount) result.percent = int(std::lround(remaining / result.amount));
+    return result;
 }
 
 eResourceType eFoodStock::oldest(eResourceType mask) const {
