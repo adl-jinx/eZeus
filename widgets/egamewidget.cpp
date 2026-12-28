@@ -1,3 +1,4 @@
+#include "emodsettingspanel.h"
 #include "egamewidget.h"
 
 #include "engine/egameboard.h"
@@ -1866,7 +1867,9 @@ bool eGameWidget::keyPressEvent(const eKeyPressEvent& e) {
             const auto exitAct = [w]() {
                 w->closeGame();
             };
-            menu->initialize(resumeAct, saveAct, loadAct, exitAct);
+            menu->initialize(resumeAct, saveAct, loadAct, exitAct, [this, w]() {
+                showModSettings(w, mBoard.get());
+            });
             addWidget(menu);
             menu->align(eAlignment::center);
             w->execDialog(menu);

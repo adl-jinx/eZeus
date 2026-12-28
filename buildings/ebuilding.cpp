@@ -2354,21 +2354,21 @@ void eBuilding::incTime(const int by) {
                 eSounds::playFireSound();
             });
         }
-        if(eRand::rand() % (eNumbers::sSpreadFirePeriod/by) == 0) {
+        if(eRand::rand() % std::max(1, eNumbers::sSpreadFirePeriod/std::max(1, by)) == 0) {
             spreadFire();
             eSounds::playFireSound();
-        } else if(eRand::rand() % (eNumbers::sFireCollapsePeriod/by) == 0) {
+        } else if(eRand::rand() % std::max(1, eNumbers::sFireCollapsePeriod/std::max(1, by)) == 0) {
             eEventData ed(cityId());
             ed.fTile = centerTile();
             b.event(eEvent::collapse, ed);
             collapse();
             return;
         } else if(mType == eBuildingType::ruins) {
-            if(eRand::rand() % (eNumbers::sRuinsFireEndPeriod/by) == 0) {
+            if(eRand::rand() % std::max(1, eNumbers::sRuinsFireEndPeriod/std::max(1, by)) == 0) {
                 setOnFire(false);
             }
         }
-    } else if(eRand::rand() % (eNumbers::sMaintenanceDecrementPeriod/by) == 0) {
+    } else if(eRand::rand() % std::max(1, eNumbers::sMaintenanceDecrementPeriod/std::max(1, by)) == 0) {
         if(!isEmptyHome()) {
             mMaintance = std::max(0, mMaintance - 1);
         }

@@ -10,7 +10,8 @@
 void eGameMainMenu::initialize(const eAction& resumeAct,
                                const eAction& saveAct,
                                const eAction& loadAct,
-                               const eAction& exitAct) {
+                               const eAction& exitAct,
+                               const eAction& modsAct) {
     setType(eFrameType::message);
 
     const auto resButt = new eFramedButton(window());
@@ -36,6 +37,13 @@ void eGameMainMenu::initialize(const eAction& resumeAct,
     loadButt->setPressAction(loadAct);
     addWidget(loadButt);
     loadButt->align(eAlignment::hcenter);
+
+    const auto mods = new eFramedButton("Mod Settings", window());
+    mods->setUnderline(false);
+    mods->fitContent();
+    mods->setPressAction(modsAct);
+    addWidget(mods);
+    mods->align(eAlignment::hcenter);
 
     const auto exitButt = new eFramedButton(window());
     exitButt->setUnderline(false);

@@ -1,3 +1,4 @@
+#include "emodsettings.h"
 #include "enumbers.h"
 
 #include "egamedir.h"
@@ -260,6 +261,9 @@ void eNumbers::sLoad(const std::string& path) {
     std::map<std::string, std::string> map;
     eLoadTextHelper::load(path, map);
 
+    auto& settings = eModSettings::active();
+    settings.path = path;
+    settings.fields.clear();
     const bool write = map.empty();
 
     std::ofstream file;
@@ -268,6 +272,7 @@ void eNumbers::sLoad(const std::string& path) {
     const auto loadI = [&](const std::string& name,
                            int& val, const int def,
                            const int min, const int max) {
+        settings.fields.push_back({name, &val, nullptr, double(def), double(min), double(max)});
         if(write) {
             file << name << " \"" << def << "\"\n";
             val = def;
@@ -299,6 +304,7 @@ void eNumbers::sLoad(const std::string& path) {
     const auto loadD = [&](const std::string& name,
                            double& val, const double def,
                            const double min, const double max) {
+        settings.fields.push_back({name, nullptr, &val, def, min, max});
         if(write) {
             file << name << " \"" << def << "\"\n";
             val = def;

@@ -851,7 +851,11 @@ add_executable(eZeus
     engine/thread/ethreaddata.h
     engine/thread/ethreadtile.cpp
     engine/thread/ethreadtile.h
+    emodsettings.cpp
+    widgets/emodsettingspanel.cpp
     enumbers.cpp
+    emodsettings.h
+    widgets/emodsettingspanel.h
     enumbers.h
     eoverlay.h
     epathfindtask.cpp

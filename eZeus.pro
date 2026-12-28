@@ -432,6 +432,8 @@ SOURCES += \
         engine/thread/ethreadcharacter.cpp \
         engine/thread/ethreaddata.cpp \
         engine/thread/ethreadtile.cpp \
+        emodsettings.cpp \
+        widgets/emodsettingspanel.cpp \
         enumbers.cpp \
         epathfindtask.cpp \
         erand.cpp \
@@ -1133,6 +1135,8 @@ HEADERS += \
     engine/thread/ethreadcharacter.h \
     engine/thread/ethreaddata.h \
     engine/thread/ethreadtile.h \
+    emodsettings.h \
+    widgets/emodsettingspanel.h \
     enumbers.h \
     eoverlay.h \
     epathfindtask.h \

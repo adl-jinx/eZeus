@@ -13,7 +13,8 @@ public:
     void initialize(const eAction& resumeAct,
                     const eAction& saveAct,
                     const eAction& loadAct,
-                    const eAction& exitAct);
+                    const eAction& exitAct,
+                    const eAction& modsAct);
 };
 
 #endif // EGAMEMAINMENU_H

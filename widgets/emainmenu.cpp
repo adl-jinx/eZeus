@@ -1,3 +1,4 @@
+#include "emodsettingspanel.h"
 #include "emainmenu.h"
 
 #include "ebutton.h"
@@ -47,6 +48,7 @@ void eMainMenu::initialize(const eAction& newGameA,
     addButton(eLanguage::zeusText(1, 3), loadGameA, buttons, w);
     addButton(eLanguage::zeusText(287, 3), editGameA, buttons, w);
     addButton(eLanguage::zeusText(2, 0), settingsA, buttons, w);
+    addButton("Mod Settings", [w]() { showModSettings(w); }, buttons, w);
     addButton(eLanguage::zeusText(1, 5), quitA, buttons, w);
 
     buttons->layoutVertically();

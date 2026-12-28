@@ -55,3 +55,23 @@ updates and review them before merging.
 ## Engine reference
 
 Use the [engine map](docs/ENGINE.md) to trace a feature or the [balance settings index](docs/SETTINGS.md) to find a tunable value and its C++ callers.
+
+## Mod Settings
+
+Open **Mod Settings** on the main menu to edit global values. During a city game,
+press **Esc → Mod Settings** to edit the active file. If the adventure already
+has a local numbers.txt, this edits that adventure. Otherwise it edits global
+values for all adventures without overrides. Hover over the scope label for the path.
+
+- Type to search, or click Search first when editing a value. Use the wheel or
+  Prev and Next to page through results. Hover over a name for its configuration key.
+- Click a value and type to replace it. Backspace removes one digit. Enter finishes
+  editing. Esc cancels the current edit. Right-click a value to undo its pending edit.
+- **Edits** filters to pending changes. **Reset** stages the compiled default for
+  one row. **Reset all** requires a second click and includes hidden rows.
+- **Apply** saves all valid edits and reloads the file. **Close** discards pending
+  changes. Values cached by existing units or buildings may only change when new
+  objects are created. A valid range does not guarantee balanced gameplay.
+
+Run `./tests/mod-settings.sh` to test the loader and writer against disposable
+files. The partial adventure test intentionally exercises missing-key defaults.
