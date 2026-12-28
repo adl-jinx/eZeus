@@ -106,6 +106,15 @@ int eHouseBase::vacancies() const {
     return mMaxPeople[mLevel] - mPeople;
 }
 
+void eHouseBase::ageFood(int days) {
+    for(const auto& lot : mPantry.advance(days)) {
+        int& stock = lot.type == eResourceType::wine ? mWine :
+                     lot.type == eResourceType::oliveOil ? mOil : mFood;
+        stock = std::max(0, stock - lot.amount);
+        mPantry.remove(lot.type, lot.amount);
+    }
+}
+
 void eHouseBase::read(eReadStream& src) {
     eBuilding::read(src);
 
@@ -122,6 +131,11 @@ void eHouseBase::read(eReadStream& src) {
     src >> mFood;
     src >> mFleece;
     src >> mOil;
+    mPantry.read(src);
+    if(src.formatVersion() < eFileFormat::foodStock) {
+        mPantry.add(eResourceType::food, mFood);
+        mPantry.add(eResourceType::oliveOil, mOil);
+    }
 
     src >> mPhilosophers;
     src >> mActors;
@@ -143,6 +157,7 @@ void eHouseBase::write(eWriteStream& dst) const {
     dst << mFood;
     dst << mFleece;
     dst << mOil;
+    mPantry.write(dst);
 
     dst << mPhilosophers;
     dst << mActors;

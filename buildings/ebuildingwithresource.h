@@ -2,6 +2,7 @@
 #define EBUILDINGWITHRESOURCE_H
 
 #include "ebuilding.h"
+#include "engine/efoodstock.h"
 
 #include "engine/eresourcetype.h"
 #include "characters/ecarttransporter.h"
@@ -50,6 +51,11 @@ public:
         return {};
     }
 
+    void ageFood(int days);
+    eFoodStock& foodStock() { return mFood; }
+    virtual int foodScale() const { return 1; }
+    virtual void discardFood(eResourceType type, int amount) { take(type, amount); }
+
     int addProduced(const eResourceType type, const int count);
 
     void read(eReadStream& src) override;
@@ -59,6 +65,7 @@ public:
     int stash(const eResourceType type, const int count);
     int stashCount(const eResourceType type) const;
 protected:
+    eFoodStock mFood;
     void setStashable(const eResourceType s);
     void addFromStash();
     int takeFromStash(const eResourceType t, const int count);

@@ -432,6 +432,7 @@ SOURCES += \
         engine/thread/ethreadcharacter.cpp \
         engine/thread/ethreaddata.cpp \
         engine/thread/ethreadtile.cpp \
+        engine/efoodstock.cpp \
         emodsettings.cpp \
         widgets/emodsettingspanel.cpp \
         enumbers.cpp \
@@ -1135,6 +1136,7 @@ HEADERS += \
     engine/thread/ethreadcharacter.h \
     engine/thread/ethreaddata.h \
     engine/thread/ethreadtile.h \
+    engine/efoodstock.h \
     emodsettings.h \
     widgets/emodsettingspanel.h \
     enumbers.h \

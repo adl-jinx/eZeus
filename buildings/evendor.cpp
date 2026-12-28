@@ -84,6 +84,7 @@ int eVendor::add(const eResourceType type, const int count) {
 
     const int r = std::clamp(count, 0, spaceLeft(type));
     mResource += r*mResMult;
+    mFood.add(type, r*mResMult);
     return r;
 }
 
@@ -180,15 +181,22 @@ int eVendor::peddlerResource() const {
     return mResource;
 }
 
-int eVendor::takeForPeddler(const int t) {
+int eVendor::takeForPeddler(const int t, eFoodStock* pantry) {
     const int tt = std::clamp(t, 0, mResource);
     mResource -= tt;
+    mFood.remove(mResType, tt, pantry);
     return tt;
+}
+
+void eVendor::discardFood(eResourceType type, int amount) {
+    mResource -= amount;
+    mFood.remove(type, amount);
 }
 
 void eVendor::read(eReadStream& src) {
     eEmployingBuilding::read(src);
     src >> mResource;
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(mResType, mResource);
     src >> mVendorEnabled;
     src.readCharacter(&getBoard(), [this](eCharacter* const c) {
         mCart = static_cast<eCartTransporter*>(c);

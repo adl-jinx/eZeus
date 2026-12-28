@@ -279,6 +279,8 @@ void eSmallHouse::nextMonth() {
     const int cfood = round(mPeople*0.25);
     const int cfleece = (mLevel > 2 && mPeople > 0) ? 2 : 0;
     const int coil = (mLevel > 4 && mPeople > 0) ? 2 : 0;
+    mPantry.remove(eResourceType::food, cfood);
+    mPantry.remove(eResourceType::oliveOil, coil);
     mFood = std::max(0, mFood - cfood);
     mFleece = std::max(0, mFleece - cfleece);
     mOil = std::max(0, mOil - coil);

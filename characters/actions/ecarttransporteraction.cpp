@@ -56,13 +56,10 @@ bool eCartTransporterAction::decide() {
             if(cc > 0) {
                 const auto supp = support();
                 if(supp & eCartActionTypeSupport::take) {
-                    const auto rt = c->resType();
-                    const int r = mBuilding->add(rt, cc);
-                    c->take(rt, r);
+                    c->deliverTo(*mBuilding, cc);
                     cc = c->resCount();
                     if(cc > 0) {
-                        const int s = mBuilding->stash(rt, cc);
-                        c->take(rt, s);
+                        c->deliverTo(*mBuilding, cc, true);
                         cc = c->resCount();
                     }
                 }
@@ -264,16 +261,12 @@ int eCartTransporterAction::targetProcessTask(eBuildingWithResource* const rb,
         const int space = max - count;
         if(space <= 0) return 0;
         const int toTake = std::min(space, task.fMaxCount);
-        const int taken = rb->take(tres, toTake);
-        c->setResource(tres, taken + count);
-        if(taken > 0) return taken;
+        return c->loadFrom(*rb, tres, toTake);
     } else { // give
         if(count == 0) return 0;
         if(res != tres) return 0;
         const int toAdd = std::min(count, task.fMaxCount);
-        const int added = rb->add(tres, toAdd);
-        c->setResource(tres, count - added);
-        return added;
+        return c->deliverTo(*rb, toAdd);
     }
     return 0;
 }
@@ -288,12 +281,8 @@ void eCartTransporterAction::startResourceAction(const eCartTask& task) {
     } else { //give
         const int max = eResourceTypeHelpers::transportSize(task.fResource);
         const int mmax = std::min(max, task.fMaxCount);
-        const int t = mBuilding->take(task.fResource, mmax);
-        if(t <= 0) {
-            clearTask();
-        } else {
-            c->setResource(task.fResource, t);
-        }
+        const int t = c->loadFrom(*mBuilding, task.fResource, mmax);
+        if(t <= 0) clearTask();
     }
 }
 
@@ -304,8 +293,7 @@ void eCartTransporterAction::finishResourceAction(const eCartTask& task) {
     if(task.fResource != c->resType()) return;
     if(task.fType == eCartActionType::take) {
         const int crc = c->resCount();
-        const int a = mBuilding->add(task.fResource, crc);
-        c->setResource(task.fResource, crc - a);
+        c->deliverTo(*mBuilding, crc);
         if(c->resCount() <= 0) return disappear();
     } else { //give
         return;

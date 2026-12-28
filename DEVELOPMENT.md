@@ -75,3 +75,40 @@ values for all adventures without overrides. Hover over the scope label for the 
 
 Run `./tests/mod-settings.sh` to test the loader and writer against disposable
 files. The partial adventure test intentionally exercises missing-key defaults.
+
+## Food spoilage
+
+Open **Mod Settings → Food spoilage**. The two pages cover the master switch
+and twelve shelf lives. **Clear** returns to the full settings list. Choose
+**Apply** to commit edits to the file indicated at the top of the panel.
+
+| Default shelf life | Goods |
+|---|---|
+| 2 months | Fish, sea urchins |
+| 3 months | Meat from either source, grapes |
+| 4 months | Oranges |
+| 5 months | Carrots |
+| 8 months | Cheese, olives |
+| 10 months | Onions |
+| Unlimited | Wheat, wine, olive oil |
+
+A month is 30 simulated days. A shelf life of 0 suspends aging for that
+commodity. Set **Food spoilage enabled** to 0 to freeze every clock, or 1 to
+resume. Reducing a lifetime can expire existing batches on the next game day.
+
+Fresh goods remain usable until the deadline. The city silently removes expired
+stock. No notification or waste item is generated. Within an inventory, older
+batches go first. Carts, stalls and home pantries retain the original commodity
+and age. A processed product starts its own clock. Incoming imports and gifts
+start fresh when added to local inventory.
+
+The save version includes batch ages. Use a separate save slot when trying this
+build. Older saves start identifiable goods at age zero. An old generic food
+count in a cart, stall or house lacks a commodity identity, so those existing
+portions remain usable until consumed. Use this build or a compatible newer
+build to load saves written with spoilage.
+
+On Apple Silicon run `./tests/food-spoilage.sh` after installing the Dev build.
+It uses local textures and an isolated temporary installation to test mixed
+loads, FIFO withdrawals, partial deliveries, expiration, processing inputs and
+a granary save round trip.

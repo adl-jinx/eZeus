@@ -1,4 +1,7 @@
 ﻿#include "ecarttransporter.h"
+#include "buildings/ebuildingwithresource.h"
+#include "buildings/eagorabase.h"
+#include "buildings/evendor.h"
 
 #include "textures/egametextures.h"
 
@@ -309,6 +312,39 @@ void eCartTransporter::setResource(const eResourceType type,
     }
 }
 
+void eCartTransporter::ageFood(int days) {
+    for(const auto& lot : mFood.advance(days)) {
+        mFood.remove(lot.type, lot.amount);
+        setResource(mResourceType, mResourceCount - lot.amount);
+    }
+}
+
+int eCartTransporter::loadFrom(eBuildingWithResource& source, eResourceType type, int limit) {
+    // take() also updates the building ledger. Keep its original FIFO order
+    // until the building tells us how much actually fit.
+    if(limit <= 0 || (hasResource() && type != mResourceType)) return 0;
+    auto stock = source.foodStock();
+    const int taken = source.take(type, limit);
+    stock.remove(type, taken, &mFood);
+    setResource(type, mResourceCount + taken);
+    return taken;
+}
+
+int eCartTransporter::deliverTo(eBuildingWithResource& target, int limit, bool stash) {
+    if(limit <= 0 || !hasResource()) return 0;
+    if(!stash) {
+        if(auto* agora = dynamic_cast<eAgoraBase*>(&target)) {
+            auto* stall = agora->vendor(mResourceType);
+            return stall ? deliverTo(*stall, limit) : 0;
+        }
+    }
+    const int n = std::min(limit, mResourceCount);
+    const int accepted = stash ? target.stash(mResourceType, n) : target.add(mResourceType, n);
+    target.foodStock().replaceDelivery(mResourceType, accepted, mFood, target.foodScale());
+    setResource(mResourceType, mResourceCount - accepted);
+    return accepted;
+}
+
 int eCartTransporter::add(const eResourceType type, const int count) {
     if(count <= 0) return 0;
     const bool comp = mResourceType == type ||
@@ -326,6 +362,7 @@ int eCartTransporter::take(const eResourceType type, const int count) {
     if(type != mResourceType) return 0;
 
     const int result = std::clamp(count, 0, mResourceCount);
+    mFood.remove(type, result);
     setResource(type, mResourceCount - result);
     return result;
 }
@@ -351,12 +388,14 @@ void eCartTransporter::catchUp() {
 
 void eCartTransporter::read(eReadStream& src) {
     eBasicPatroler::read(src);
+    mFood.read(src);
     int count;
     src >> count;
     src >> mType;
     eResourceType type;
     src >> type;
     setResourceValue(type, count);
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(type, count);
     src >> mSupports;
     src >> mSupport;
     src >> mWaiting;
@@ -381,6 +420,7 @@ void eCartTransporter::read(eReadStream& src) {
 
 void eCartTransporter::write(eWriteStream& dst) const {
     eBasicPatroler::write(dst);
+    mFood.write(dst);
     dst << mResourceCount;
     dst << mType;
     dst << mResourceType;

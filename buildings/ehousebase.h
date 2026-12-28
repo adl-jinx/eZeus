@@ -2,6 +2,7 @@
 #define EHOUSEBASE_H
 
 #include "ebuilding.h"
+#include "engine/efoodstock.h"
 
 class ePopulationData;
 
@@ -34,6 +35,8 @@ public:
     int paidTaxes() const { return mPaidTaxes; }
     int paidTaxesLastMonth() const { return mPaidTaxesLastMonth; }
 
+    void ageFood(int days);
+    eFoodStock& pantry() { return mPantry; }
     int food() const { return mFood; }
     int fleece() const { return mFleece; }
     int oil() const { return mOil; }
@@ -69,6 +72,8 @@ protected:
     int mLevel{0};
     int mPeople{0};
 
+    eFoodStock mPantry;
+    int mWine = 0;
     int mFood = 0;
     int mFleece = 0;
     int mOil = 0;

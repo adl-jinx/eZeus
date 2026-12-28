@@ -1,6 +1,6 @@
 # eZeus engine map
 
-[Build and run](../DEVELOPMENT.md) · [191 balance settings](SETTINGS.md) · [Source tree](../)
+[Build and run](../DEVELOPMENT.md) · [204 balance settings](SETTINGS.md) · [Source tree](../)
 
 **Start with one olive press.** You can change its production period without compiling, change its cost with a small C++ edit, then follow a cart to learn how the engine finds resources. This gives you three experiments with the same building and a clear way to measure each one.
 

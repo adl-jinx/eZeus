@@ -7,6 +7,20 @@
 #include <fstream>
 #include <iostream>
 
+int eNumbers::sFoodSpoilageEnabled;
+int eNumbers::sShelfLifeFish;
+int eNumbers::sShelfLifeUrchin;
+int eNumbers::sShelfLifeMeat;
+int eNumbers::sShelfLifeGrapes;
+int eNumbers::sShelfLifeOranges;
+int eNumbers::sShelfLifeCarrots;
+int eNumbers::sShelfLifeCheese;
+int eNumbers::sShelfLifeOlives;
+int eNumbers::sShelfLifeOnions;
+int eNumbers::sShelfLifeWheat;
+int eNumbers::sShelfLifeWine;
+int eNumbers::sShelfLifeOliveOil;
+
 int eNumbers::sDayLength;
 
 double eNumbers::sEliteHousingTaxMultiplier;
@@ -280,7 +294,9 @@ void eNumbers::sLoad(const std::string& path) {
         }
         const auto it = map.find(name);
         if(it == map.end()) {
-            printf("Could not find '%s' in numbers.txt. Using default value %d\n", name.c_str(), def);
+            // Older installations omit the optional spoilage settings.
+            if(name.find("food_") != 0)
+                printf("Could not find '%s' in numbers.txt. Using default value %d\n", name.c_str(), def);
             val = def;
             return;
         }
@@ -332,6 +348,20 @@ void eNumbers::sLoad(const std::string& path) {
             return;
         }
     };
+    loadI("food_spoilage_enabled_b", sFoodSpoilageEnabled, 1, 0, 1);
+    loadI("food_fish_shelf_life_months_i", sShelfLifeFish, 2, 0, 120);
+    loadI("food_urchin_shelf_life_months_i", sShelfLifeUrchin, 2, 0, 120);
+    loadI("food_meat_shelf_life_months_i", sShelfLifeMeat, 3, 0, 120);
+    loadI("food_grapes_shelf_life_months_i", sShelfLifeGrapes, 3, 0, 120);
+    loadI("food_oranges_shelf_life_months_i", sShelfLifeOranges, 4, 0, 120);
+    loadI("food_carrots_shelf_life_months_i", sShelfLifeCarrots, 5, 0, 120);
+    loadI("food_cheese_shelf_life_months_i", sShelfLifeCheese, 8, 0, 120);
+    loadI("food_olives_shelf_life_months_i", sShelfLifeOlives, 8, 0, 120);
+    loadI("food_onions_shelf_life_months_i", sShelfLifeOnions, 10, 0, 120);
+    loadI("food_wheat_shelf_life_months_i", sShelfLifeWheat, 0, 0, 120);
+    loadI("food_wine_shelf_life_months_i", sShelfLifeWine, 0, 0, 120);
+    loadI("food_olive_oil_shelf_life_months_i", sShelfLifeOliveOil, 0, 0, 120);
+
     loadI("day_length_i", sDayLength, 350, 1, 10000);
 
     loadD("elite_housing_tax_mult_d", sEliteHousingTaxMultiplier, 1, 0, 10);

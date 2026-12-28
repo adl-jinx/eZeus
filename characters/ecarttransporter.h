@@ -2,6 +2,8 @@
 #define ECARTTRANSPORTER_H
 
 #include "ebasicpatroler.h"
+#include "engine/efoodstock.h"
+class eBuildingWithResource;
 
 #include "engine/eresourcetype.h"
 
@@ -67,6 +69,10 @@ public:
     eCartTransporterType cartType() const { return mType; }
 
     void catchUp();
+    void ageFood(int days);
+    int loadFrom(eBuildingWithResource& source, eResourceType type, int limit);
+    int deliverTo(eBuildingWithResource& target, int limit, bool stash = false);
+    eFoodStock& foodStock() { return mFood; }
 
     void read(eReadStream& src) override;
     void write(eWriteStream& dst) const override;
@@ -74,6 +80,7 @@ private:
     void updateTextures();
     void cleanupFollowers();
 
+    eFoodStock mFood;
     int mResourceCount = 0;
     eCartTransporterType mType = eCartTransporterType::basic;
     eResourceType mResourceType = eResourceType::none;

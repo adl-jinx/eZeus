@@ -6,6 +6,11 @@
 
 #include <algorithm>
 
+void eBuildingWithResource::ageFood(int days) {
+    for(const auto& lot : mFood.advance(days))
+        discardFood(lot.type, lot.amount);
+}
+
 int eBuildingWithResource::addProduced(const eResourceType type, const int count) {
     const int c = add(type, count);
     const bool isPp = isPersonPlayer();
@@ -19,6 +24,7 @@ int eBuildingWithResource::addProduced(const eResourceType type, const int count
 int eBuildingWithResource::stash(const eResourceType type, const int count) {
     const bool a = static_cast<bool>(type & mStashable);
     if(!a) return 0;
+    mFood.add(type, count);
     for(auto& s : mStash) {
         if(s.fType == type) {
             s.fCount += count;
@@ -30,12 +36,10 @@ int eBuildingWithResource::stash(const eResourceType type, const int count) {
 }
 
 int eBuildingWithResource::stashCount(const eResourceType type) const {
-    for(const auto& s : mStash) {
-        if(static_cast<bool>(s.fType & type)) {
-            return s.fCount;
-        }
-    }
-    return 0;
+    int result = 0;
+    for(const auto& s : mStash)
+        if(static_cast<bool>(s.fType & type)) result += s.fCount;
+    return result;
 }
 
 void eBuildingWithResource::setStashable(const eResourceType s) {
@@ -90,6 +94,7 @@ stdptr<eCartTransporter> eBuildingWithResource::spawnCart(
 
 void eBuildingWithResource::read(eReadStream& src) {
     eBuilding::read(src);
+    mFood.read(src);
     src >> mStashable;
     int ns;
     src >> ns;
@@ -97,11 +102,13 @@ void eBuildingWithResource::read(eReadStream& src) {
         auto& s = mStash.emplace_back();
         src >> s.fType;
         src >> s.fCount;
+        if(src.formatVersion() < eFileFormat::foodStock) mFood.add(s.fType, s.fCount);
     }
 }
 
 void eBuildingWithResource::write(eWriteStream& dst) const {
     eBuilding::write(dst);
+    mFood.write(dst);
     dst << mStashable;
     dst << mStash.size();
     for(const auto& s : mStash) {

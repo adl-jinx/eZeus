@@ -229,10 +229,15 @@ void eEliteHousing::nextMonth() {
     const int cfleece = 2;
     const int coil = 2;
     const int cwine = mLevel > 1 ? 2 : 0;
+    mPantry.remove(eResourceType::food, cfood);
+    mPantry.remove(eResourceType::oliveOil, coil);
     mFood = std::max(0, mFood - cfood);
     mFleece = std::max(0, mFleece - cfleece);
     mOil = std::max(0, mOil - coil);
-    if(mLevel > 2) mWine = std::max(0, mWine - cwine);
+    if(mLevel > 2) {
+        mPantry.remove(eResourceType::wine, cwine);
+        mWine = std::max(0, mWine - cwine);
+    }
 }
 
 bool eEliteHousing::lowFood() const {
@@ -301,6 +306,7 @@ void eEliteHousing::read(eReadStream& src) {
     eHouseBase::read(src);
     src >> mUpdateLevel;
     src >> mWine;
+    if(src.formatVersion() < eFileFormat::foodStock) mPantry.add(eResourceType::wine, mWine);
     src >> mArms;
     src >> mHorses;
 }

@@ -70,6 +70,7 @@ int eStorageBuilding::addNotAccept(const eResourceType type, const int count) {
             added += dep;
         }
     }
+    mFood.add(type, added);
     return added;
 }
 
@@ -79,10 +80,20 @@ int eStorageBuilding::add(const eResourceType type, const int count) {
 }
 
 int eStorageBuilding::take(const eResourceType type, const int count) {
-    int rem = count;
-    const int dep = takeFromStash(type, rem);
-    rem -= dep;
-    if(rem <= 0) return count;
+    // A vendor requests the food mask. Withdraw the actual commodities in
+    // batch order, independently of their physical slot order.
+    if(type == eResourceType::food) {
+        int total = 0;
+        while(total < count) {
+            const auto next = mFood.oldest(type);
+            if(next == eResourceType::none || next == type) break;
+            const int n = take(next, 1);
+            if(!n) break;
+            total += n;
+        }
+        return total;
+    }
+    int rem = count - takeFromStash(type, count);
     for(int i = 0; i < mSpaceCount && rem > 0; i++) {
         auto& t = mResource[i];
         int& c = mResourceCount[i];
@@ -95,7 +106,13 @@ int eStorageBuilding::take(const eResourceType type, const int count) {
             }
         }
     }
-    addFromStash();
+    mFood.remove(type, count - rem);
+    // Moving overflow into a free slot doesn't create new inventory.
+    if(!stash().empty()) {
+        auto stock = std::move(mFood);
+        addFromStash();
+        mFood = std::move(stock);
+    }
     return count - rem;
 }
 
@@ -254,6 +271,8 @@ void eStorageBuilding::read(eReadStream& src) {
 
     for(int i = 0; i < 15; i++) {
         src >> mResource[i];
+        if(src.formatVersion() < eFileFormat::foodStock)
+            mFood.add(mResource[i], mResourceCount[i]);
     }
 
     int nc;

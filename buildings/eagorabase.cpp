@@ -4,6 +4,7 @@
 #include "engine/egameboard.h"
 
 #include "evendor.h"
+#include "ehousebase.h"
 
 #include "eroad.h"
 
@@ -210,7 +211,8 @@ void eAgoraBase::agoraProvide(eBuilding* const b) {
             const int r = fv->peddlerResource();
             if(r <= 0) continue;
             const int rr = b->provide(fv->provideType(), r);
-            fv->takeForPeddler(rr);
+            auto* house = dynamic_cast<eHouseBase*>(b);
+            fv->takeForPeddler(rr, house ? &house->pantry() : nullptr);
         } break;
         default: break;
         }

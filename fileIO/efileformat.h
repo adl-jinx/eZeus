@@ -8,6 +8,7 @@ namespace eFileFormat {
         cartTarget,
         troopsRequestFix,
 
+        foodStock,
         nextVersion
     };
 

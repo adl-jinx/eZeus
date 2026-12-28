@@ -14,7 +14,9 @@
 
 namespace {
 std::string title(const std::string& key) {
+    if(key == "food_spoilage_enabled_b") return "Food spoilage enabled";
     auto name = key.substr(0, key.size() - 2);
+    if(name.find("food_") == 0) name.erase(0, 5);
     std::replace(name.begin(), name.end(), '_', ' ');
     name[0] = std::toupper(name[0]);
     return name;
@@ -117,6 +119,9 @@ class Panel final : public eFramedWidget {
         if(editing >= 0) hint = settings.fields[editing].integer ?
             "Type a whole number. Enter finishes editing. Esc undoes this edit." :
             "Use a decimal point. Enter finishes editing. Esc undoes this edit.";
+        const bool food = editing >= 0 ? settings.fields[editing].key.find("food_") == 0 :
+            (!matches.empty() && settings.fields[matches[start()]].key.find("food_") == 0);
+        if(food) hint = "Spoilage: 1 on, 0 off. Shelf life: 0 unlimited, 1 month = 30 days.";
         if(matches.empty()) hint = changedOnly ? "No matching edits." : "No results. Try a shorter search.";
         if(!message.empty()) hint = message;
         if(invalid >= 0) hint = "Outside allowed range or incomplete: "+title(settings.fields[invalid].key);
@@ -250,6 +255,13 @@ public:
             for(size_t i = 0; i < draft.size(); ++i) draft[i] = eModSetting::format(settings.fields[i].current());
             refresh();
         });
+        button("Food spoilage", 306, 490, 164, [this]{
+            finish();
+            changedOnly = false;
+            query = "food ";
+            page = 0;
+            refresh();
+        })->setTooltip("Show all shelf lives. Clear returns to all settings.");
         button("Close", 478, 490, 118, [this]{ releaseKeyboard(); deleteLater(); })
             ->setTooltip("Discard unapplied edits and close");
         apply = button("", 604, 490, 132, [this]{ save(); });

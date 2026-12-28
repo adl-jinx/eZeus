@@ -30,6 +30,7 @@ void eResourceBuildingBase::timeChanged(const int by) {
             mCart->setMaxDistance(eNumbers::sResourceBuildingMaxResourceGiveDistance);
         } else if(mCart && mCart->waiting() && mResource > 0) {
             const int a = mCart->add(mResType, mResource);
+            mFood.remove(mResType, a, &mCart->foodStock());
             mResource -= a;
         }
     }
@@ -43,6 +44,8 @@ int eResourceBuildingBase::add(const eResourceType type,
     const int r = std::clamp(mResource + count, 0, mMaxResource);
     const int result = r - mResource;
     mResource = r;
+    if(result > 0) mFood.add(type, result);
+    else mFood.remove(type, -result);
     return result;
 }
 
@@ -52,6 +55,7 @@ int eResourceBuildingBase::take(const eResourceType type,
 
     const int result = std::clamp(count, 0, mResource);
     mResource -= result;
+    mFood.remove(mResType, result);
     return result;
 }
 
@@ -83,6 +87,7 @@ void eResourceBuildingBase::read(eReadStream& src) {
     eEmployingBuilding::read(src);
 
     src >> mResource;
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(mResType, mResource);
     src.readCharacter(&getBoard(), [this](eCharacter* const c) {
         mCart = static_cast<eCartTransporter*>(c);
     });

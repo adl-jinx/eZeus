@@ -17,7 +17,7 @@ static std::string read(const std::string& path) {
 int main() {
     eNumbers::sLoad();
     const auto global = eModSettings::active();
-    assert(global.fields.size() == 191);
+    assert(global.fields.size() == 204);
     std::set<std::string> keys;
     std::vector<std::string> edits;
     for(const auto& f : global.fields) {
@@ -36,7 +36,7 @@ int main() {
     for(size_t i = 0; i < edits.size(); ++i)
         assert(eModSetting::format(global.fields[i].current()) == edits[i]);
     const auto original = read(global.path);
-    edits[0] = "0";
+    edits[0] = "-1";
     assert(!global.save(edits) && read(global.path) == original);
 
     std::ofstream("adventure.txt") << "; keep\nother \"foo\"\nwage_mult_d \"2\"\n";

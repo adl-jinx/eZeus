@@ -37,6 +37,7 @@ public:
 
     std::vector<eCartTask> cartTasks() const override;
 
+    void discardFood(eResourceType type, int amount) override;
     void read(eReadStream& src) override;
     void write(eWriteStream& dst) const override;
 

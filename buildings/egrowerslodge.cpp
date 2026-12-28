@@ -110,12 +110,15 @@ void eGrowersLodge::timeChanged(const int by) {
         } else if(mCart && mCart->waiting() && hasRes) {
             if(mGrapes > 0) {
                 const int a = mCart->add(eResourceType::grapes, mGrapes);
+                mFood.remove(eResourceType::grapes, a, &mCart->foodStock());
                 mGrapes -= a;
             } else if(mOlives > 0) {
                 const int a = mCart->add(eResourceType::olives, mOlives);
+                mFood.remove(eResourceType::olives, a, &mCart->foodStock());
                 mOlives -= a;
             } else if(mOranges > 0) {
                 const int a = mCart->add(eResourceType::oranges, mOranges);
+                mFood.remove(eResourceType::oranges, a, &mCart->foodStock());
                 mOranges -= a;
             }
         }
@@ -145,6 +148,7 @@ int eGrowersLodge::add(const eResourceType type, const int count) {
     } else {
         return 0;
     }
+    mFood.add(type, r);
     return r;
 }
 
@@ -152,14 +156,17 @@ int eGrowersLodge::take(const eResourceType type, const int count) {
     if(type == eResourceType::olives) {
         const int result = std::clamp(count, 0, mOlives);
         mOlives -= result;
+        mFood.remove(type, result);
         return result;
     } else if(type == eResourceType::grapes) {
         const int result = std::clamp(count, 0, mGrapes);
         mGrapes -= result;
+        mFood.remove(type, result);
         return result;
     } else if(type == eResourceType::oranges) {
         const int result = std::clamp(count, 0, mOranges);
         mOranges -= result;
+        mFood.remove(type, result);
         return result;
     }
     return 0;
@@ -228,8 +235,11 @@ void eGrowersLodge::read(eReadStream& src) {
     src >> mNoTarget;
     src >> mSpawnEnabled;
     src >> mGrapes;
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(eResourceType::grapes, mGrapes);
     src >> mOlives;
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(eResourceType::olives, mOlives);
     src >> mOranges;
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(eResourceType::oranges, mOranges);
     src.readCharacter(&getBoard(), [this](eCharacter* const c) {
         mCart = static_cast<eCartTransporter*>(c);
     });

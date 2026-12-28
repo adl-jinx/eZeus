@@ -1,0 +1,97 @@
+// Run in the disposable SDL session created by tests/food-spoilage.sh.
+#include "buildings/efoodvendor.h"
+#include "buildings/egranary.h"
+#include "buildings/ewarehouse.h"
+#include "buildings/ewinery.h"
+#include "engine/egameboard.h"
+#include "enumbers.h"
+#include "fileIO/estreams.h"
+
+#include <cassert>
+
+void testFoodSpoilage() {
+    using R = eResourceType;
+    eWorldBoard world;
+    eGameBoard board(world);
+    board.initialize(24, 24);
+    const auto id = eCityId::city0;
+    if(!board.boardCityWithId(id)) board.addCityToBoard(id);
+    eGranary granary(board, id), second(board, id);
+    eCartTransporter cart(board);
+    cart.setBothCityIds(id);
+    eFoodVendor vendor(board, id);
+
+    // One "food" cart carries fish of age 50 and freshly produced meat.
+    assert(granary.add(R::fish, 3) == 3);
+    granary.ageFood(50);
+    assert(granary.add(R::meat, 2) == 2);
+    assert(granary.add(R::wheat, 1) == 1);
+    assert(cart.loadFrom(granary, R::food, 4) == 4);
+    assert(cart.foodStock().count(R::fish) == 3);
+    assert(cart.deliverTo(vendor, 2) == 2);
+    assert(vendor.peddlerResource() == 200);
+    eFoodStock pantry;
+    assert(vendor.takeForPeddler(50, &pantry) == 50);
+    assert(pantry.advance(9).empty());
+    assert(pantry.advance(1).front().amount == 50);
+    vendor.ageFood(9);
+    assert(vendor.peddlerResource() == 150);
+    vendor.ageFood(1);
+    assert(vendor.peddlerResource() == 0);
+    cart.ageFood(10);
+    assert(cart.resCount() == 1 && cart.foodStock().count(R::meat) == 1);
+    assert(cart.deliverTo(vendor, 1) == 1);
+    vendor.ageFood(79);
+    assert(vendor.peddlerResource() == 100);
+    vendor.ageFood(1);
+    assert(vendor.peddlerResource() == 0);
+    granary.ageFood(90);
+    assert(granary.count(R::food) == 1 && granary.count(R::wheat) == 1);
+
+    // A partial delivery into a newer batch must not refresh either side.
+    granary.add(R::fish, 4);
+    granary.ageFood(59);
+    second.add(R::fish, 2);
+    assert(cart.loadFrom(granary, R::fish, 4) == 4);
+    assert(cart.deliverTo(second, 3) == 3);
+    second.ageFood(1);
+    cart.ageFood(1);
+    assert(cart.resCount() == 0 && second.count(R::fish) == 2);
+    eNumbers::sFoodSpoilageEnabled = 0;
+    second.ageFood(500);
+    assert(second.count(R::fish) == 2);
+    eNumbers::sFoodSpoilageEnabled = 1;
+    second.ageFood(58);
+    assert(second.count(R::fish) == 2);
+
+    // Save the granary the day before expiry, then load it into a new one.
+    char bytes[16384] = {};
+    eWriteStream out{eWriteTarget(bytes)};
+    out.writeFormat("test");
+    second.write(out);
+    eReadStream in{eReadSource(bytes)};
+    in.readFormat();
+    eGranary restored(board, id);
+    restored.read(in);
+    in.handlePostFuncs();
+    assert(restored.count(R::fish) == 2);
+    restored.ageFood(1);
+    assert(restored.count(R::fish) == 0);
+
+    eWarehouse warehouse(board, id);
+    eWinery winery(board, id);
+    assert(warehouse.add(R::grapes, 2) == 2);
+    warehouse.ageFood(89);
+    assert(cart.loadFrom(warehouse, R::grapes, 2) == 2);
+    assert(cart.deliverTo(winery, 2) == 2);
+    assert(winery.rawCount() == 2);
+    winery.ageFood(1);
+    assert(winery.rawCount() == 0);
+    assert(winery.add(R::wine, 2) == 2);
+    winery.ageFood(500);
+    assert(winery.count(R::wine) == 2);
+    eNumbers::sShelfLifeWine = 1;
+    winery.ageFood(30);
+    assert(winery.count(R::wine) == 0);
+    eNumbers::sShelfLifeWine = 0;
+}

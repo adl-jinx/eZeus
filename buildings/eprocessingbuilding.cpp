@@ -67,6 +67,7 @@ void eProcessingBuilding::timeChanged(const int by) {
                 const auto type = resourceType();
                 const int c = addProduced(type, 1);
                 mRawCount -= c*mRawUse;
+                mFood.remove(mRawMaterial, c*mRawUse);
             }
         }
     }
@@ -83,6 +84,8 @@ int eProcessingBuilding::add(const eResourceType type, const int count) {
         const int r = std::clamp(mRawCount + count, 0, mMaxRaw);
         const int result = r - mRawCount;
         mRawCount = r;
+        if(result > 0) mFood.add(type, result);
+        else mFood.remove(type, -result);
         return result;
     }
     return eResourceBuildingBase::add(type, count);
@@ -107,6 +110,11 @@ std::vector<eCartTask> eProcessingBuilding::cartTasks() const {
     return tasks;
 }
 
+void eProcessingBuilding::discardFood(eResourceType type, int amount) {
+    if(type == mRawMaterial) add(type, -amount);
+    else take(type, amount);
+}
+
 void eProcessingBuilding::read(eReadStream& src) {
     eResourceBuildingBase::read(src);
 
@@ -115,6 +123,7 @@ void eProcessingBuilding::read(eReadStream& src) {
     });
 
     src >> mRawCount;
+    if(src.formatVersion() < eFileFormat::foodStock) mFood.add(mRawMaterial, mRawCount);
     src >> mProcessTime;
 }
 

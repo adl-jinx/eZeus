@@ -50,7 +50,7 @@ public:
     eProvide provideType() const { return mProvType; }
 
     int peddlerResource() const;
-    int takeForPeddler(const int t);
+    int takeForPeddler(const int t, eFoodStock* pantry);
 
     void setResMult(const int m) { mResMult = m; }
     void setMaxRes(const int m) { mMaxResource = m; }
@@ -58,6 +58,8 @@ public:
     bool vendorEnabled() const { return mVendorEnabled; }
     void setVendorEnabled(const bool e) { mVendorEnabled = e; }
 
+    int foodScale() const override { return mResMult; }
+    void discardFood(eResourceType type, int amount) override;
     void read(eReadStream& src) override;
     void write(eWriteStream& dst) const override;
 private:

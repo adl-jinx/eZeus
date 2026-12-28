@@ -7,6 +7,20 @@ struct eNumbers {
     static void sLoad();
     static void sLoad(const std::string& path);
 
+    static int sFoodSpoilageEnabled;
+    static int sShelfLifeFish;
+    static int sShelfLifeUrchin;
+    static int sShelfLifeMeat;
+    static int sShelfLifeGrapes;
+    static int sShelfLifeOranges;
+    static int sShelfLifeCarrots;
+    static int sShelfLifeCheese;
+    static int sShelfLifeOlives;
+    static int sShelfLifeOnions;
+    static int sShelfLifeWheat;
+    static int sShelfLifeWine;
+    static int sShelfLifeOliveOil;
+
     static int sDayLength;
 
     static double sEliteHousingTaxMultiplier;

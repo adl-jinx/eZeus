@@ -2337,6 +2337,22 @@ void eGameBoard::incTime(const int by) {
     mDate.nextDays(nd, nextMonth, nextYear);
     mTime -= nd*dayLen;
 
+    if(nd > 0 && eNumbers::sFoodSpoilageEnabled) {
+        for(auto* b : mAllBuildings) {
+            if(auto* stock = dynamic_cast<eBuildingWithResource*>(b))
+                stock->ageFood(nd);
+            else if(auto* house = dynamic_cast<eHouseBase*>(b))
+                house->ageFood(nd);
+        }
+        // Updating a vendor cart can remove its follower characters.
+        const auto characters = mCharacters;
+        for(auto* c : characters) {
+            if(auto* cart = dynamic_cast<eCartTransporter*>(c))
+                cart->ageFood(nd);
+        }
+        for(const auto& city : mCitiesOnBoard) city->updateResources();
+    }
+
     if(nextYear) {
         for(auto& y : mYearlyProduction) {
             auto& p = y.second;
