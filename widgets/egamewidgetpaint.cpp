@@ -380,29 +380,23 @@ void eGameWidget::paintEvent(ePainter& p) {
     if(updateTips) updateTipPositions();
     mBoard->incFrame();
 
-    const bool iterate = mSpeedId == sMaxSpeedId;
-    const int iMax = iterate ? 5 : 1;
-    for(int i = 0; i < iMax; i++) {
-        mBoard->scheduleDataUpdate();
-        mBoard->updateAppealMapIfNeeded();
-        mBoard->handleFinishedTasks();
-        const int nc = children().size() - mTips.size();
-        const bool incTime = !mPaused && !mLocked && !mMsgBox && !mInfoWidget && nc < 6;
-        if(incTime) {
-            const bool lost = mBoard->episodeLost();
-            if(lost) {
-                const auto w = window();
-                w->episodeLost();
-                return;
-            } else {
-                mTime += mSpeed;
-                mBoard->incTime(mSpeed);
-            }
+    mBoard->scheduleDataUpdate();
+    mBoard->updateAppealMapIfNeeded();
+    mBoard->handleFinishedTasks();
+    const int nc = children().size() - mTips.size();
+    const bool incTime = !mPaused && !mLocked && !mMsgBox && !mInfoWidget && nc < 6;
+    if(incTime) {
+        const bool lost = mBoard->episodeLost();
+        if(lost) {
+            const auto w = window();
+            w->episodeLost();
+            return;
+        } else {
+            mTime += mSpeed;
+            mBoard->incTime(mSpeed);
         }
-        mBoard->emptyRubbish();
-        if(iterate) mBoard->waitUntilFinished();
-        if(!incTime) break;
     }
+    mBoard->emptyRubbish();
 
     if(mHoverX == 0) {
         setDX(mDX + 35);

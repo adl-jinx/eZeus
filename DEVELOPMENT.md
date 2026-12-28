@@ -129,3 +129,22 @@ Unlimited shelf lives display **Stable**. When spoilage is disabled, deadlines
 show **Paused** and projected losses are zero. The information window follows
 normal game pause behavior. Close it to advance the city and reopen to inspect
 changes. Hover over the column headings for explanations.
+
+## Speed controls
+
+Use the buttons beneath the city status bar or press **1**, **2**, or **3**
+(including the numeric keypad) to select **Normal x1**, **Fast x2**, or
+**Faster x4**. The selected button is yellow and the adjacent indicator names
+the active speed. **P** pauses or resumes. Changing speed while paused selects
+the rate to use when play resumes. The existing bracket and keypad plus/minus
+shortcuts step through the same three presets.
+
+Speed is saved with the game. Older saved step sizes map to the nearest new
+preset. Each frame advances 10, 20 or 40 simulation units, so all three modes
+use the same single-pass update order. All timed gameplay, including spoilage,
+follows simulation time.
+
+On Apple Silicon, run `./tests/speed-controls.sh /path/to/city.ez` to verify
+keyboard and mouse controls, exact simulation steps, pause behavior, and speed
+save migration at 800×600 and 1920×1080. The test copies the supplied save into
+a disposable installation.

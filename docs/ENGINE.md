@@ -37,7 +37,6 @@ flowchart TD
     G -->|yes| H["eGameBoard::incTime"]
     G -->|no| I["Deferred cleanup"]
     H --> I
-    I -->|top speed, up to 5 passes| F
     I --> J["Draw tiles, entities and UI"]
     D -->|other screens| K["Menu or other widget"]
     K --> L["Present frame, run queued slots, sleep"]
@@ -48,7 +47,7 @@ flowchart TD
 [main.cpp](../main.cpp#L102) initializes SDL, image, audio and font support, resolves game paths and checks texture files. [eMainWindow](../emainwindow.cpp#L556) owns the outer loop. [eWidget](../widgets/ewidget.cpp#L214) routes painting and input to the active tree. In the city view, **painting drives simulation**.
 
 - [The gate](../widgets/egamewidgetpaint.cpp#L381) checks pause, lock, message box, info panel and the child count excluding tips. If a custom panel freezes the city, inspect this condition first. Frame counters, worker completions and cleanup can still run while paused.
-- [Speed presets](../widgets/egamewidget.h#L301) are 2, 10, 25, 50, 100 and 100 simulation units. The last preset can run five passes, waiting for workers between passes. [The outer loop](../emainwindow.cpp#L556) targets 20 frames per second. Raising that cap alone can accelerate the economy. Measure in game days when comparing mods.
+- [Speed presets](../widgets/egamewidget.h) are Normal, Fast and Faster, advancing 10, 20 and 40 simulation units per frame. Keys 1–3 and the top bar buttons select them. [The outer loop](../emainwindow.cpp#L556) targets 20 frames per second. Raising that cap alone can accelerate the economy. Measure in game days when comparing mods.
 - [The board tick](../engine/egameboard.cpp#L2246) checks the year boundary for autosave, processes planned actions and disasters, updates active cities and players, and handles calendar transitions. [Later in the tick](../engine/egameboard.cpp#L2430) it advances non-soldiers, soldiers, timed buildings, spawners and missiles, then checks goals periodically and distributes employees. A new mechanic that depends on deliveries should account for carts running before buildings.
 
 ## Where state belongs

@@ -4,6 +4,7 @@
 #include "engine/boardData/epopulationdata.h"
 #include "textures/egametextures.h"
 #include "ebutton.h"
+#include "eframedbutton.h"
 #include "edatewidget.h"
 #include "egamewidget.h"
 
@@ -79,6 +80,36 @@ void eTopBarWidget::initialize() {
     mDateLabel->align(eAlignment::vcenter);
 
     layoutHorizontally();
+
+    const double scale = resolution().multiplier();
+    const int topHeight = height();
+    const int rowHeight = int(32*scale);
+    auto* controls = new eFramedWidget(window());
+    controls->setType(eFrameType::inner);
+    controls->resize(width(), rowHeight);
+    controls->move(0, topHeight);
+    addWidget(controls);
+    const std::array<std::string, 3> labels = {"1 Normal", "2 Fast", "3 Faster"};
+    const int buttonWidth = int(96*scale);
+    for(int i = 0; i < 3; ++i) {
+        auto* button = new eFramedButton(labels[i], window());
+        button->setFontSize(int(13*scale));
+        button->setUnderline(false);
+        button->setRenderBg(true);
+        button->resize(buttonWidth, rowHeight-int(6*scale));
+        button->move(int(5*scale)+i*(buttonWidth+int(4*scale)), int(3*scale));
+        button->setTooltip(labels[i]+". Changes simulation speed. P pauses or resumes.");
+        button->setPressAction([this, i]() { if(mGW) mGW->setSpeedPreset(i); });
+        controls->addWidget(button);
+        mSpeedButtons[i] = button;
+    }
+    mSpeedIndicator = new eLabel(window());
+    mSpeedIndicator->setFontSize(int(12*scale));
+    const int x = int(308*scale);
+    mSpeedIndicator->move(x, 0);
+    mSpeedIndicator->resize(width()-x-int(5*scale), rowHeight);
+    controls->addWidget(mSpeedIndicator);
+    setHeight(topHeight+rowHeight);
 }
 
 void eTopBarWidget::setBoard(eGameBoard* const board) {
@@ -87,6 +118,25 @@ void eTopBarWidget::setBoard(eGameBoard* const board) {
 
 void eTopBarWidget::setGameWidget(eGameWidget* const gw) {
     mGW = gw;
+    updateSpeedControls();
+}
+
+void eTopBarWidget::updateSpeedControls() {
+    if(!mGW || !mSpeedIndicator) return;
+    const int id = mGW->speedPreset();
+    const std::array<std::string, 3> names = {"Normal x1", "Fast x2", "Faster x4"};
+    mSpeedIndicator->setText((mGW->paused() ? "Paused / " : "")+names[id]);
+    mSpeedIndicator->setTooltip(mGW->paused() ? "Press P to resume at this speed." : "Simulation speed relative to Normal.");
+    // Keep the paused state readable on the smallest supported viewports.
+    mSpeedIndicator->setFontSize(int(12*resolution().multiplier()));
+    int tw, th;
+    mSpeedIndicator->textureSize(tw, th);
+    if(tw > mSpeedIndicator->width())
+        mSpeedIndicator->setFontSize(std::max(8, int(12*resolution().multiplier()*mSpeedIndicator->width()/tw)));
+    for(int i = 0; i < 3; ++i) {
+        if(i == id) mSpeedButtons[i]->setYellowFontColor();
+        else mSpeedButtons[i]->setLightFontColor();
+    }
 }
 
 void eTopBarWidget::paintEvent(ePainter& p) {

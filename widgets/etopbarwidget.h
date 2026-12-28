@@ -3,6 +3,9 @@
 
 #include "eframedwidget.h"
 #include "elabel.h"
+#include <array>
+
+class eFramedButton;
 
 class eGameBoard;
 class eGameWidget;
@@ -52,6 +55,7 @@ public:
     void setGameWidget(eGameWidget* const gw);
 
     void paintEvent(ePainter& p);
+    void updateSpeedControls();
 private:
     eGameBoard* mBoard = nullptr;
     eGameWidget* mGW = nullptr;
@@ -59,6 +63,8 @@ private:
     eTopWidget* mDrachmasWidget = nullptr;
     eTopWidget* mPopulationWidget = nullptr;
     eButton* mDateLabel = nullptr;
+    std::array<eFramedButton*, 3> mSpeedButtons{};
+    eLabel* mSpeedIndicator = nullptr;
     int mTime = 0;
 };
 

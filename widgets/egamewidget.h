@@ -51,7 +51,7 @@ struct eSavedMessage {
 
 struct eGameWidgetSettings {
     bool fPaused = false;
-    int fSpeedId = 1;
+    int fSpeedId = 0;
     int fSpeed = 10;
     int fDX = 0;
     int fDY = 0;
@@ -123,6 +123,9 @@ public:
 
     eGameWidgetSettings settings() const;
     void setSettings(const eGameWidgetSettings& s);
+    void setSpeedPreset(int preset);
+    int speedPreset() const { return mSpeedId; }
+    bool paused() const { return mPaused; }
 
     void updateRequestButtons();
     void showTip(const ePlayerCityTarget& target,
@@ -298,7 +301,7 @@ private:
     bool mRotate = false;
     int mRotateId = 0;
 
-    const int sSpeeds[6] = {2, 10, 25, 50, 100, 100};
+    inline static constexpr int sSpeeds[3] = {10, 20, 40};
     const int sMaxSpeedId = int(std::size(sSpeeds)) - 1;
 
     bool mPaused = false;
@@ -307,7 +310,7 @@ private:
     int mRotateFrame{0};
     std::vector<int> mValiableHippodromePieces;
     int mTime{0};
-    int mSpeedId = 1;
+    int mSpeedId = 0;
     int mSpeed = sSpeeds[mSpeedId];
     std::map<int, std::pair<int, int>> mBookmarks;
 

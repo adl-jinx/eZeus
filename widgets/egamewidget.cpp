@@ -190,8 +190,12 @@ eGameWidgetSettings eGameWidget::settings() const {
 
 void eGameWidget::setSettings(const eGameWidgetSettings& s) {
     if(mPaused != s.fPaused) switchPause();
-    mSpeedId = s.fSpeedId;
-    mSpeed = s.fSpeed;
+    // The saved step size also identifies presets from older builds.
+    // Normalize it instead of trusting an old or invalid preset index.
+    int closest = 0;
+    for(int i = 1; i <= sMaxSpeedId; ++i)
+        if(std::abs(double(s.fSpeed) - sSpeeds[i]) < std::abs(double(s.fSpeed) - sSpeeds[closest])) closest = i;
+    setSpeedPreset(closest);
     setTileSize(s.fTileSize);
     if(mBoard) mBoard->setWorldDirection(s.fDir);
     setDX(s.fDX);
@@ -1750,8 +1754,15 @@ bool eGameWidget::inPatrolBuildingHover(eBuilding* const b) {
     return false;
 }
 
+void eGameWidget::setSpeedPreset(int preset) {
+    mSpeedId = std::clamp(preset, 0, sMaxSpeedId);
+    mSpeed = sSpeeds[mSpeedId];
+    if(mTopBar) mTopBar->updateSpeedControls();
+}
+
 void eGameWidget::switchPause() {
     mPaused = !mPaused;
+    if(mTopBar) mTopBar->updateSpeedControls();
     if(mPaused && !mPausedLabel) {
         const auto str = eLanguage::zeusText(13, 2);
         const auto space = "     ";
@@ -1776,14 +1787,18 @@ void eGameWidget::switchPause() {
 bool eGameWidget::keyPressEvent(const eKeyPressEvent& e) {
     if(mLocked) return true;
     const auto k = e.key();
-    if(k == SDL_Scancode::SDL_SCANCODE_KP_PLUS ||
+    if(k == SDL_SCANCODE_1 || k == SDL_SCANCODE_KP_1) {
+        setSpeedPreset(0);
+    } else if(k == SDL_SCANCODE_2 || k == SDL_SCANCODE_KP_2) {
+        setSpeedPreset(1);
+    } else if(k == SDL_SCANCODE_3 || k == SDL_SCANCODE_KP_3) {
+        setSpeedPreset(2);
+    } else if(k == SDL_Scancode::SDL_SCANCODE_KP_PLUS ||
        k == SDL_Scancode::SDL_SCANCODE_RIGHTBRACKET) {
-        mSpeedId = std::clamp(mSpeedId + 1, 0, sMaxSpeedId);
-        mSpeed = sSpeeds[mSpeedId];
+        setSpeedPreset(mSpeedId + 1);
     } else if(k == SDL_Scancode::SDL_SCANCODE_KP_MINUS ||
               k == SDL_Scancode::SDL_SCANCODE_LEFTBRACKET) {
-        mSpeedId = std::clamp(mSpeedId - 1, 0, sMaxSpeedId);
-        mSpeed = sSpeeds[mSpeedId];
+        setSpeedPreset(mSpeedId - 1);
     } else if(k == SDL_Scancode::SDL_SCANCODE_R) {
         mRotate = !mRotate;
         mRotateFrame = (mRotateFrame/gRotateFrames + 1)*gRotateFrames;
