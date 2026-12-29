@@ -2634,6 +2634,7 @@ void eGameWidget::paintEvent(ePainter& p) {
         std::function<bool(const int tx, const int ty,
                            const int sw, const int sh)> canBuildFunc;
         switch(mode) {
+        case eBuildingMode::saltWorks:
         case eBuildingMode::urchinQuay:
         case eBuildingMode::fishery: {
             canBuildFunc = [&](const int tx, const int ty,
@@ -3353,6 +3354,17 @@ void eGameWidget::paintEvent(ePainter& p) {
             ebs.emplace_back(mHoverTX, mHoverTY, b1);
         } break;
 
+        case eBuildingMode::saltWorks: {
+            eDiagonalOrientation o = eDiagonalOrientation::topRight;
+            canBuildFishery(mHoverTX, mHoverTY, o);
+            const auto b1 = e::make_shared<eSaltWorks>(*mBoard, mViewedCityId);
+            ebs.emplace_back(tx, ty, b1);
+        } break;
+
+        case eBuildingMode::saltingHouse: {
+            const auto b = e::make_shared<eSaltingHouse>(*mBoard, mViewedCityId);
+            ebs.emplace_back(mHoverTX, mHoverTY, b);
+        } break;
         case eBuildingMode::urchinQuay: {
             eDiagonalOrientation o = eDiagonalOrientation::topRight;
             canBuildFishery(mHoverTX, mHoverTY, o);

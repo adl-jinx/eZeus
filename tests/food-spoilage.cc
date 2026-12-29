@@ -11,6 +11,11 @@
 
 void testFoodSpoilage() {
     using R = eResourceType;
+    eFoodStock preserved;
+    preserved.add(R::saltedFish,4);
+    preserved.add(R::saltedMeat,4);
+    assert(preserved.advance(100000).empty());
+    assert(preserved.freshness(R::saltedFish).daysLeft == -1);
     eWorldBoard world;
     eGameBoard board(world);
     board.initialize(24, 24);

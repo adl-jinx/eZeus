@@ -2,6 +2,8 @@
 
 eBuildingType eBuildingModeHelpers::toBuildingType(const eBuildingMode mode) {
     switch(mode) {
+    case eBuildingMode::saltingHouse: return eBuildingType::saltingHouse;
+    case eBuildingMode::saltWorks: return eBuildingType::saltWorks;
     case eBuildingMode::none:
         return eBuildingType::none;
     case eBuildingMode::erase:

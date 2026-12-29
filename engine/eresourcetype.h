@@ -19,7 +19,7 @@ enum class eResourceType {
     wheat = 1 << 6,
     oranges = 1 << 7,
 
-    food = (1 << 8) - 1,
+    food = ((1 << 8) - 1) | (1 << 25) | (1 << 26),
 
     grapes = 1 << 8,
     olives = 1 << 9,
@@ -37,14 +37,17 @@ enum class eResourceType {
     orichalc = 1 << 18,
     blackMarble = 1 << 19,
 
-    allBasic = (1 << 20) - 1,
+    salt = 1 << 24,
+    saltedFish = 1 << 25,
+    saltedMeat = 1 << 26,
+    allBasic = ((1 << 20) - 1) | (7 << 24),
     warehouse = (allBasic & ~food) | wheat,
     tradePost = allBasic,
 
     horse = 1 << 20,
     chariot = 1 << 21,
 
-    allTransportable = (1 << 22) - 1,
+    allTransportable = ((1 << 22) - 1) | (7 << 24),
 
     silver = 1 << 22,
     drachmas = 1 << 23

@@ -9,6 +9,8 @@ namespace eFileFormat {
         troopsRequestFix,
 
         foodStock,
+        saltWorks,
+        saltingHouse,
         nextVersion
     };
 

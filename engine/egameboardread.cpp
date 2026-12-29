@@ -23,6 +23,8 @@ void eGameBoard::read(eReadStream& src) {
     src >> mWageMultiplier;
 
     for(auto& p : mPrices) {
+        if(p.first == eResourceType::salt && src.formatVersion() < eFileFormat::saltWorks) continue;
+        if((p.first == eResourceType::saltedFish || p.first == eResourceType::saltedMeat) && src.formatVersion() < eFileFormat::saltingHouse) continue;
         src >> p.second;
     }
 

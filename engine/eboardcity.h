@@ -493,7 +493,10 @@ private:
                              {eResourceType::sculpture, 0},
 
                              {eResourceType::orichalc, 0},
-                             {eResourceType::blackMarble, 0}};
+                             {eResourceType::blackMarble, 0},
+                             {eResourceType::salt, 0},
+                             {eResourceType::saltedFish, 0},
+                             {eResourceType::saltedMeat, 0}};
 
     std::map<eResourceType, int> mWaiting = {{eResourceType::urchin, 0},
                                              {eResourceType::fish, 0},

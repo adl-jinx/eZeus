@@ -63,6 +63,7 @@ public:
     bool fDairy = false;
     bool fCardingShed = false;
 
+    bool fSaltWorks = true;
     bool fFishery = false;
     bool fUrchinQuay = false;
     bool fHuntingLodge = false;

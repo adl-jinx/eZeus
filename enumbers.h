@@ -21,6 +21,16 @@ struct eNumbers {
     static int sShelfLifeWine;
     static int sShelfLifeOliveOil;
 
+    static int sSaltWorksEnabled;
+    static int sSaltWorksCost;
+    static int sSaltWorksWorkers;
+    static int sSaltWorksUnitsPerMonth;
+
+    static int sSaltingHouseEnabled;
+    static int sSaltingHouseCost;
+    static int sSaltingHouseWorkers;
+    static int sSaltingHouseDays;
+
     static int sDayLength;
 
     static double sEliteHousingTaxMultiplier;

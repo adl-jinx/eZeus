@@ -308,6 +308,7 @@ void eCartTransporterAction::read(eReadStream& src) {
 
     src >> mTask.fMaxCount;
     src >> mTask.fResource;
+    if(static_cast<int>(mTask.fResource) == 255) mTask.fResource = eResourceType::food;
     src >> mTask.fType;
 
     src >> mUpdateWaiting;

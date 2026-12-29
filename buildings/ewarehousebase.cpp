@@ -66,6 +66,7 @@ void eWarehouseBase::getSpaceOverlays(const eTileSize size,
         case eResourceType::olives:
             o.fTex = texs.fWarehouseOlives.getTexture(texId);
             break;
+        case eResourceType::salt:
         case eResourceType::fleece:
             o.fTex = texs.fWarehouseFleece.getTexture(texId);
             break;

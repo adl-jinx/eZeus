@@ -4,6 +4,7 @@
 #include "fileIO/ewritestream.h"
 
 #include "buildings/ebuilding.h"
+#include "enumbers.h"
 
 #include <algorithm>
 
@@ -21,6 +22,7 @@ void eAvailableBuildings::read(eReadStream& src) {
     src >> fDairy;
     src >> fCardingShed;
 
+    if(src.formatVersion() >= eFileFormat::saltWorks) src >> fSaltWorks;
     src >> fFishery;
     src >> fUrchinQuay;
     src >> fHuntingLodge;
@@ -116,6 +118,7 @@ void eAvailableBuildings::write(eWriteStream& dst) const {
     dst << fDairy;
     dst << fCardingShed;
 
+    dst << fSaltWorks;
     dst << fFishery;
     dst << fUrchinQuay;
     dst << fHuntingLodge;
@@ -259,6 +262,9 @@ bool eAvailableBuildings::available(
     case eBuildingType::sheep:
         return fCardingShed;
 
+    case eBuildingType::saltingHouse: return eNumbers::sSaltingHouseEnabled;
+    case eBuildingType::saltWorks:
+        return fSaltWorks && eNumbers::sSaltWorksEnabled;
     case eBuildingType::fishery:
         return fFishery;
     case eBuildingType::urchinQuay:
@@ -566,6 +572,7 @@ void eAvailableBuildings::startEpisode(const eAvailableBuildings& o) {
     startEpisode(o, &eAvailableBuildings::fDairy);
     startEpisode(o, &eAvailableBuildings::fCardingShed);
 
+    startEpisode(o, &eAvailableBuildings::fSaltWorks);
     startEpisode(o, &eAvailableBuildings::fFishery);
     startEpisode(o, &eAvailableBuildings::fUrchinQuay);
     startEpisode(o, &eAvailableBuildings::fHuntingLodge);
@@ -641,6 +648,8 @@ bool* eAvailableBuildings::allowedPtr(const eBuildingType type) {
     case eBuildingType::cardingShed:
         return &fCardingShed;
 
+    case eBuildingType::saltWorks:
+        return &fSaltWorks;
     case eBuildingType::fishery:
         return &fFishery;
     case eBuildingType::urchinQuay:

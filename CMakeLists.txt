@@ -852,10 +852,14 @@ add_executable(eZeus
     engine/thread/ethreadtile.cpp
     engine/thread/ethreadtile.h
     engine/efoodstock.cpp
+    buildings/esaltinghouse.cpp
+    buildings/esaltworks.cpp
     emodsettings.cpp
     widgets/emodsettingspanel.cpp
     enumbers.cpp
     engine/efoodstock.h
+    buildings/esaltinghouse.h
+    buildings/esaltworks.h
     emodsettings.h
     widgets/emodsettingspanel.h
     enumbers.h

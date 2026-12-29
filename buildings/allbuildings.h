@@ -1,5 +1,7 @@
 #ifndef ALLBUILDINGS_H
 #define ALLBUILDINGS_H
+#include "esaltworks.h"
+#include "esaltinghouse.h"
 
 #include "buildings/ebuildingrenderer.h"
 

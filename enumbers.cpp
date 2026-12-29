@@ -21,6 +21,16 @@ int eNumbers::sShelfLifeWheat;
 int eNumbers::sShelfLifeWine;
 int eNumbers::sShelfLifeOliveOil;
 
+int eNumbers::sSaltWorksEnabled;
+int eNumbers::sSaltWorksCost;
+int eNumbers::sSaltWorksWorkers;
+int eNumbers::sSaltWorksUnitsPerMonth;
+
+int eNumbers::sSaltingHouseEnabled;
+int eNumbers::sSaltingHouseCost;
+int eNumbers::sSaltingHouseWorkers;
+int eNumbers::sSaltingHouseDays;
+
 int eNumbers::sDayLength;
 
 double eNumbers::sEliteHousingTaxMultiplier;
@@ -295,7 +305,7 @@ void eNumbers::sLoad(const std::string& path) {
         const auto it = map.find(name);
         if(it == map.end()) {
             // Older installations omit the optional spoilage settings.
-            if(name.find("food_") != 0)
+            if(name.find("food_") != 0 && name.find("salt_") != 0 && name.find("salting_") != 0)
                 printf("Could not find '%s' in numbers.txt. Using default value %d\n", name.c_str(), def);
             val = def;
             return;
@@ -361,6 +371,16 @@ void eNumbers::sLoad(const std::string& path) {
     loadI("food_wheat_shelf_life_months_i", sShelfLifeWheat, 0, 0, 120);
     loadI("food_wine_shelf_life_months_i", sShelfLifeWine, 0, 0, 120);
     loadI("food_olive_oil_shelf_life_months_i", sShelfLifeOliveOil, 0, 0, 120);
+
+    loadI("salt_works_enabled_b", sSaltWorksEnabled, 1, 0, 1);
+    loadI("salt_works_cost_i", sSaltWorksCost, 80, 0, 10000);
+    loadI("salt_works_workers_i", sSaltWorksWorkers, 12, 1, 100);
+    loadI("salt_works_units_per_month_i", sSaltWorksUnitsPerMonth, 2, 1, 100);
+
+    loadI("salting_house_enabled_b", sSaltingHouseEnabled, 1, 0, 1);
+    loadI("salting_house_cost_i", sSaltingHouseCost, 120, 0, 10000);
+    loadI("salting_house_workers_i", sSaltingHouseWorkers, 12, 1, 100);
+    loadI("salting_house_processing_days_i", sSaltingHouseDays, 15, 1, 365);
 
     loadI("day_length_i", sDayLength, 350, 1, 10000);
 

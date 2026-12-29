@@ -2913,6 +2913,8 @@ void eGameBoard::startEpisode(eEpisode* const e,
     }
     mWageMultiplier = e->fWageMultiplier;
     mPrices = e->fPrices;
+    for(auto type : {eResourceType::salt, eResourceType::saltedFish, eResourceType::saltedMeat})
+        mPrices.try_emplace(type, eResourceTypeHelpers::defaultPrice(type));
 
     for(const auto& c : mCitiesOnBoard) {
         c->startEpisode(e);

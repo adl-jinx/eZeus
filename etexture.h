@@ -38,6 +38,8 @@ public:
     eTexture();
     ~eTexture();
 
+    static std::shared_ptr<eTexture> tinted(SDL_Renderer* renderer,
+        const std::shared_ptr<eTexture>& source, SDL_Color color);
     void reset();
     bool create(SDL_Renderer* const r,
                 const int width, const int height);

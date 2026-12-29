@@ -52,6 +52,7 @@ public:
     }
 
     void ageFood(int days);
+    virtual eFoodStock exportStock() const { return mFood; }
     eFoodStock& foodStock() { return mFood; }
     const eFoodStock& foodStock() const { return mFood; }
     virtual int foodScale() const { return 1; }

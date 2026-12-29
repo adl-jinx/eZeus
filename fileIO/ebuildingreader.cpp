@@ -183,6 +183,10 @@ stdsptr<eBuilding> eBuildingReader::sRead(
         src >> o;
         b = e::make_shared<eUrchinQuay>(board, o, cid);
     } break;
+    case eBuildingType::saltingHouse: { b = e::make_shared<eSaltingHouse>(board, cid); } break;
+    case eBuildingType::saltWorks: {
+        b = e::make_shared<eSaltWorks>(board, cid);
+    } break;
     case eBuildingType::fishery: {
         eDiagonalOrientation o;
         src >> o;

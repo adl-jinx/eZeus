@@ -96,6 +96,10 @@ void eBuildingWithResource::read(eReadStream& src) {
     eBuilding::read(src);
     mFood.read(src);
     src >> mStashable;
+    if(static_cast<int>(mStashable) == 255) mStashable = eResourceType::food;
+    if(static_cast<int>(mStashable) == (1 << 20)-1) mStashable = eResourceType::allBasic;
+    if(static_cast<int>(mStashable) == (((1 << 20)-1) & ~255 | 64))
+        mStashable = eResourceType::warehouse;
     int ns;
     src >> ns;
     for(int i = 0; i < ns; i++) {

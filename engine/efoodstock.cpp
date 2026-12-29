@@ -24,6 +24,8 @@ int months(eResourceType type) {
     case eResourceType::wine: return eNumbers::sShelfLifeWine;
     case eResourceType::oliveOil: return eNumbers::sShelfLifeOliveOil;
     // Old saves only record a combined food count on vendor carts and stalls.
+    case eResourceType::saltedFish:
+    case eResourceType::saltedMeat:
     case eResourceType::food: return 0;
     default: return -1;
     }
@@ -145,6 +147,7 @@ void eFoodStock::read(eReadStream& src) {
     for(int i = 0; i < size; ++i) {
         eFoodLot lot;
         src >> lot.type >> lot.amount >> lot.days;
+        if(static_cast<int>(lot.type) == 255) lot.type = eResourceType::food;
         add(lot.type, lot.amount, lot.days);
     }
 }

@@ -453,7 +453,8 @@ void eGameMenu::initialize(eGameBoard* const b,
     const auto ww1 = createDataWidget(mHusbDataW, buttonsVec1,
                                       eLanguage::zeusText(88, 1));
 
-    const std::vector<eSPR> r2spr = {eSPR{eBuildingMode::mint, eLanguage::zeusText(28, 48)},
+    const std::vector<eSPR> r2spr = {eSPR{eBuildingMode::saltWorks, "Salt Works"},
+                                     eSPR{eBuildingMode::mint, eLanguage::zeusText(28, 48)},
                                      eSPR{eBuildingMode::foundry, eLanguage::zeusText(28, 50)},
                                      eSPR{eBuildingMode::timberMill, eLanguage::zeusText(28, 51)},
                                      eSPR{eBuildingMode::masonryShop, eLanguage::zeusText(28, 49)},
@@ -462,7 +463,8 @@ void eGameMenu::initialize(eGameBoard* const b,
     const auto r2 = [this, cmx, cmy, r2spr]() {
         openBuildWidget(cmx, cmy, r2spr);
     };
-    const std::vector<eSPR> p2spr = {eSPR{eBuildingMode::winery, eLanguage::zeusText(28, 53)},
+    const std::vector<eSPR> p2spr = {eSPR{eBuildingMode::saltingHouse, "Salting House"},
+                                     eSPR{eBuildingMode::winery, eLanguage::zeusText(28, 53)},
                                      eSPR{eBuildingMode::olivePress, eLanguage::zeusText(28, 54)},
                                      eSPR{eBuildingMode::sculptureStudio, eLanguage::zeusText(28, 55)}};
     const auto p2 = [this, cmx, cmy, p2spr]() {

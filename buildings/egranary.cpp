@@ -46,6 +46,12 @@ std::vector<eOverlay> eGranary::getOverlays(const eTileSize size) const {
         case eResourceType::urchin:
             o.fTex = texs.fGranaryUrchin;
             break;
+        case eResourceType::saltedFish:
+            o.fTex = eTexture::tinted(texs.fRenderer,texs.fGranaryFish,{180,118,65,255});
+            break;
+        case eResourceType::saltedMeat:
+            o.fTex = eTexture::tinted(texs.fRenderer,texs.fGranaryMeat,{115,65,55,255});
+            break;
         case eResourceType::fish:
             o.fTex = texs.fGranaryFish;
             break;

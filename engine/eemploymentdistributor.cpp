@@ -200,6 +200,8 @@ bool eSectorHelpers::sBuildingSector(const eBuildingType type,
         break;
     case eBuildingType::timberMill:
     case eBuildingType::masonryShop:
+    case eBuildingType::saltingHouse:
+    case eBuildingType::saltWorks:
     case eBuildingType::mint:
     case eBuildingType::foundry:
     case eBuildingType::refinery:
@@ -269,6 +271,10 @@ std::vector<eResourceType> eIndustryHelpers::sIndustries(
         return {eResourceType::carrots};
     case eBuildingType::onionsFarm:
         return {eResourceType::onions};
+    case eBuildingType::saltingHouse:
+        return {eResourceType::saltedFish,eResourceType::saltedMeat};
+    case eBuildingType::saltWorks:
+        return {eResourceType::salt};
     case eBuildingType::fishery:
         return {eResourceType::fish};
     case eBuildingType::urchinQuay:
@@ -320,6 +326,11 @@ std::vector<eBuildingType> eIndustryHelpers::sBuildings(const eResourceType type
         return {eBuildingType::carrotsFarm};
     case eResourceType::onions:
         return {eBuildingType::onionsFarm};
+    case eResourceType::saltedFish:
+    case eResourceType::saltedMeat:
+        return {eBuildingType::saltingHouse};
+    case eResourceType::salt:
+        return {eBuildingType::saltWorks};
     case eResourceType::fish:
         return {eBuildingType::fishery};
     case eResourceType::urchin:

@@ -264,6 +264,14 @@ void eStorageBuilding::read(eReadStream& src) {
     src >> mGet;
     src >> mEmpty;
     src >> mAccept;
+    if(src.formatVersion() < eFileFormat::saltingHouse) {
+        for(auto type : {eResourceType::saltedFish,eResourceType::saltedMeat})
+            if(canAccept(type)) mAccept = mAccept | type;
+    }
+    if(src.formatVersion() < eFileFormat::saltWorks && canAccept(eResourceType::salt)) {
+        mAccept = mAccept | eResourceType::salt;
+        mMaxCount[eResourceType::salt] = 4*mSpaceCount;
+    }
 
     for(int i = 0; i < 15; i++) {
         src >> mResourceCount[i];
@@ -285,6 +293,12 @@ void eStorageBuilding::read(eReadStream& src) {
         mMaxCount[rt] = c;
     }
 
+    for(auto type : {eResourceType::salt, eResourceType::saltedFish, eResourceType::saltedMeat}) {
+        if(canAccept(type) && !mMaxCount.count(type)) {
+            mMaxCount[type] = 4*mSpaceCount;
+            mAccept = mAccept | type;
+        }
+    }
     src.readCharacter(&getBoard(), [this](eCharacter* const c) {
         mCart1 = static_cast<eCartTransporter*>(c);
     });

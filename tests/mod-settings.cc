@@ -17,7 +17,7 @@ static std::string read(const std::string& path) {
 int main() {
     eNumbers::sLoad();
     const auto global = eModSettings::active();
-    assert(global.fields.size() == 204);
+    assert(global.fields.size() == 212);
     std::set<std::string> keys;
     std::vector<std::string> edits;
     for(const auto& f : global.fields) {

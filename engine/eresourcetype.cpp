@@ -3,6 +3,7 @@
 #include "textures/egametextures.h"
 
 #include "elanguage.h"
+#include "buildings/esaltworks.h"
 
 bool extractResourceType(const eResourceType from,
                          const eResourceType t,
@@ -43,10 +44,16 @@ std::vector<eResourceType> eResourceTypeHelpers::extractResourceTypes(const eRes
 
     extractResourceType(from, eResourceType::orichalc, result);
     extractResourceType(from, eResourceType::blackMarble, result);
+    extractResourceType(from, eResourceType::salt, result);
+    extractResourceType(from, eResourceType::saltedFish, result);
+    extractResourceType(from, eResourceType::saltedMeat, result);
     return result;
 }
 
 std::string eResourceTypeHelpers::typeName(const eResourceType type) {
+    if(type == eResourceType::saltedFish) return "Salted fish";
+    if(type == eResourceType::saltedMeat) return "Salted meat";
+    if(type == eResourceType::salt) return "Salt";
     int group = 23;
     int string = -1;
     switch(type) {
@@ -136,6 +143,9 @@ std::string eResourceTypeHelpers::typeName(const eResourceType type) {
 }
 
 std::string eResourceTypeHelpers::typeLongName(const eResourceType type) {
+    if(type == eResourceType::saltedFish) return "Salted fish";
+    if(type == eResourceType::saltedMeat) return "Salted meat";
+    if(type == eResourceType::salt) return "Salt";
     int group = 98;
     int string = -1;
     switch(type) {
@@ -223,6 +233,13 @@ std::string eResourceTypeHelpers::typeLongName(const eResourceType type) {
 
 std::shared_ptr<eTexture> eResourceTypeHelpers::icon(
         const eUIScale scale, const eResourceType type) {
+    if(type == eResourceType::saltedFish || type == eResourceType::saltedMeat) {
+        const bool fish = type == eResourceType::saltedFish;
+        return eTexture::tinted(eGameTextures::buildings()[int(scale)].fRenderer,
+            icon(scale,fish ? eResourceType::fish : eResourceType::meat),
+            fish ? SDL_Color{180,118,65,255} : SDL_Color{115,65,55,255});
+    }
+    if(type == eResourceType::salt) return eSaltWorks::resourceIcon(scale);
     const int icoll = static_cast<int>(scale);
     const auto& intrfc = eGameTextures::interface();
     const auto& coll = intrfc[icoll];
@@ -285,6 +302,7 @@ std::shared_ptr<eTexture> eResourceTypeHelpers::icon(
 }
 
 int eResourceTypeHelpers::transportSize(const eResourceType type) {
+    if(type == eResourceType::salt || type == eResourceType::saltedFish || type == eResourceType::saltedMeat) return 4;
     switch(type) {
     case eResourceType::urchin:
     case eResourceType::fish:
@@ -319,6 +337,9 @@ int eResourceTypeHelpers::transportSize(const eResourceType type) {
 }
 
 int eResourceTypeHelpers::defaultPrice(const eResourceType type) {
+    if(type == eResourceType::saltedFish) return 50;
+    if(type == eResourceType::saltedMeat) return 60;
+    if(type == eResourceType::salt) return 40;
     switch(type) {
     case eResourceType::urchin:
     case eResourceType::fish:

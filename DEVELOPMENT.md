@@ -148,3 +148,31 @@ On Apple Silicon, run `./tests/speed-controls.sh /path/to/city.ez` to verify
 keyboard and mouse controls, exact simulation steps, pause behavior, and speed
 save migration at 800×600 and 1920×1080. The test copies the supplied save into
 a disposable installation.
+
+## Salt and preserved food
+
+**Industry → Raw materials → Salt Works** builds a two-by-two shoreline facility
+using the existing fishery shoreline placement rules. Its base cost is 80 drachmas,
+it needs 12 workers, and full staffing produces 2 salt per 30 simulated days.
+Connect it to a road network leading to a warehouse that accepts salt. Salt never
+spoils. Salt Works has an original static salt-pan sprite and a salt-sack icon.
+
+**Industry → Processing → Salting House** reuses the olive press building graphic.
+It needs 12 workers and has a base price of 120 drachmas. Each production cycle
+consumes **4 fresh fish + 1 salt** or **4 fresh meat + 1 salt** and creates **4 salted
+fish** or **4 salted meat**. A fully staffed cycle takes 15 game days by default.
+When both recipes are stocked, production alternates. Fresh ingredients can still
+spoil while waiting. The building holds four of each ingredient and eight finished
+units across both products. Salted food never expires and follows the normal
+food route through granaries, vendors and households. Its icons, carts and granary
+stacks reuse the existing food textures with dark meat and brown fish tints.
+
+Search for **salt** in Mod Settings to configure either building's enable flag,
+base cost, workforce and production rate. Workforce changes apply to new buildings.
+Older general-purpose carts gain support for new resources when loaded. Older
+warehouse and granary acceptance masks gain the new relevant commodities. Explicit
+limits already saved for a commodity are retained.
+
+Saves written by this version include new resource price entries, building types,
+and production progress. Keep a separate save slot when trying it and use this
+build or a newer compatible build to reload those saves.

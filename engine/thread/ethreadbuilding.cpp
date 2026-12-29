@@ -3,6 +3,7 @@
 #include "buildings/esmallhouse.h"
 #include "buildings/eelitehousing.h"
 #include "buildings/eresourcebuildingbase.h"
+#include "buildings/esaltinghouse.h"
 #include "buildings/eresourcebuilding.h"
 #include "buildings/sanctuaries/esanctbuilding.h"
 #include "buildings/eanimalbuilding.h"
@@ -91,6 +92,17 @@ void eThreadBuilding::load(eBuilding* const src) {
             }
             mMaxCount = s->maxCount();
         } break;
+        case eBuildingType::saltingHouse: {
+            const auto* house = static_cast<eSaltingHouse*>(src);
+            mAccepts = eResourceType::salt | eResourceType::fish | eResourceType::meat;
+            for(auto type : {eResourceType::salt,eResourceType::fish,eResourceType::meat})
+                mMaxCount[type] = house->spaceLeft(type);
+            mSpaceCount = 2;
+            mResource[0] = eResourceType::saltedFish;
+            mResource[1] = eResourceType::saltedMeat;
+            mResourceCount[0] = house->count(mResource[0]);
+            mResourceCount[1] = house->count(mResource[1]);
+        } break;
         case eBuildingType::corral:
         case eBuildingType::carrotsFarm:
         case eBuildingType::onionsFarm:
@@ -108,6 +120,7 @@ void eThreadBuilding::load(eBuilding* const src) {
         case eBuildingType::masonryShop:
         case eBuildingType::refinery:
         case eBuildingType::blackMarbleWorkshop:
+        case eBuildingType::saltWorks:
         case eBuildingType::mint:
         case eBuildingType::timberMill: {
             const auto b = static_cast<eResourceBuildingBase*>(src);
@@ -180,7 +193,8 @@ void eThreadBuilding::load(eBuilding* const src) {
 }
 
 int eThreadBuilding::resourceCount(const eResourceType type) const {
-    if(mType == eBuildingType::granary ||
+    if(mType == eBuildingType::saltingHouse ||
+       mType == eBuildingType::granary ||
        mType == eBuildingType::warehouse ||
        mType == eBuildingType::tradePost) {
         return eStorageBuilding::sCount(type, mResourceCount,
@@ -195,6 +209,10 @@ int eThreadBuilding::resourceCount(const eResourceType type) const {
 int eThreadBuilding::resourceSpaceLeft(const eResourceType type) const {
     const bool accepts = static_cast<bool>(mAccepts & type);
     if(!accepts) return 0;
+    if(mType == eBuildingType::saltingHouse) {
+        const auto it=mMaxCount.find(type);
+        return it==mMaxCount.end() ? 0 : it->second;
+    }
     if(mType == eBuildingType::granary ||
        mType == eBuildingType::warehouse ||
        mType == eBuildingType::tradePost) {

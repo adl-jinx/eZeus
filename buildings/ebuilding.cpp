@@ -301,6 +301,8 @@ std::string eBuilding::sNameForBuilding(eBuilding* const b) {
 }
 
 std::string eBuilding::sNameForBuilding(const eBuildingType type) {
+    if(type == eBuildingType::saltWorks) return "Salt Works";
+    if(type == eBuildingType::saltingHouse) return "Salting House";
     int group = 28;
     int string = -1;
     switch(type) {
@@ -820,6 +822,24 @@ void eBuilding::sInfoText(eBuilding* const b,
                           std::string& employmentInfo,
                           std::string& additionalInfo) {
     if(!b) return;
+    if(b->type() == eBuildingType::saltingHouse) {
+        title = "Salting House";
+        info = "Uses 1 salt and 4 fresh fish or meat to make 4 preserved food. Salted food never expires.";
+        employmentInfo = "Connect a road to salt warehouses and food granaries. Recipes alternate when both inputs are available.";
+        additionalInfo.clear();
+        return;
+    }
+    if(b->type() == eBuildingType::saltWorks) {
+        const auto* works = static_cast<eSaltWorks*>(b);
+        title = "Salt Works";
+        info = "Evaporates seawater into salt. Build on a shoreline and connect a road to deliver salt to warehouses.";
+        employmentInfo = "Salt stored: " + std::to_string(works->resource()) + " / " + std::to_string(works->maxResource());
+        if(works->shutDown()) employmentInfo += ". Production is shut down.";
+        else if(works->effectiveness() <= 0) employmentInfo += ". No production without workers.";
+        else employmentInfo += ". Deliveries need a connected road and a warehouse accepting salt.";
+        additionalInfo.clear();
+        return;
+    }
     auto& board = b->getBoard();
     const auto cid = b->cityId();
     int e = 0;

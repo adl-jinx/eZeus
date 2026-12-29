@@ -1125,6 +1125,35 @@ bool eGameWidget::buildMouseRelease() {
         } break;
 
 
+        case eBuildingMode::saltWorks: {
+            eDiagonalOrientation o;
+            const bool c = canBuildFishery(mHoverTX, mHoverTY, o);
+            if(c) {
+                r = true;
+                const auto b = e::make_shared<eSaltWorks>(*mBoard, mViewedCityId);
+                const auto tile = mBoard->tile(mHoverTX, mHoverTY);
+                b->setCenterTile(tile);
+
+                const int minY = mHoverTY - 1;
+                b->setTileRect({mHoverTX, minY, 2, 2});
+                for(int x = mHoverTX; x < mHoverTX + 2; x++) {
+                    for(int y = minY; y < minY + 2; y++) {
+                        const auto t = mBoard->tile(x, y);
+                        if(t) {
+                            t->setUnderBuilding(b);
+                            b->addUnderBuilding(t);
+                        }
+                    }
+                }
+
+                if(!mEditorMode) {
+                    const auto diff = mBoard->difficulty(ppid);
+                    const int cost = eDifficultyHelpers::buildingCost(
+                                         diff, eBuildingType::saltWorks);
+                    mBoard->incDrachmas(ppid, -cost, eFinanceTarget::construction);
+                }
+            }
+        } break;
         case eBuildingMode::urchinQuay: {
             eDiagonalOrientation o;
             const bool c = canBuildFishery(mHoverTX, mHoverTY, o);
@@ -1580,6 +1609,10 @@ bool eGameWidget::buildMouseRelease() {
         case eBuildingMode::chariotFactory: {
            r = mBoard->build(mHoverTX, mHoverTY, 4, 4, cid, pid, mEditorMode,
                   [this]() { return e::make_shared<eChariotFactory>(*mBoard, mViewedCityId); });
+        } break;
+        case eBuildingMode::saltingHouse: {
+            r = mBoard->build(mHoverTX, mHoverTY, 2, 2, cid, pid, mEditorMode,
+                [this]() { return e::make_shared<eSaltingHouse>(*mBoard, mViewedCityId); });
         } break;
         case eBuildingMode::olivePress: {
             r = mBoard->build(mHoverTX, mHoverTY, 2, 2, cid, pid, mEditorMode,

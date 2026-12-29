@@ -1,4 +1,5 @@
 #include "edifficulty.h"
+#include "enumbers.h"
 
 #include "characters/echaracterbase.h"
 
@@ -19,6 +20,8 @@ std::string eDifficultyHelpers::name(const eDifficulty diff) {
 
 int costBase(const eBuildingType type) {
     switch(type) {
+    case eBuildingType::saltingHouse: return eNumbers::sSaltingHouseCost;
+    case eBuildingType::saltWorks: return eNumbers::sSaltWorksCost;
     case eBuildingType::none:
         return 0;
     case eBuildingType::erase:

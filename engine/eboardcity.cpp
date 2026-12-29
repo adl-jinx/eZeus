@@ -855,6 +855,8 @@ void eBoardCity::registerBuilding(eBuilding* const b) {
     case eBuildingType::carrotsFarm:
     case eBuildingType::onionsFarm:
     case eBuildingType::wheatFarm:
+    case eBuildingType::saltingHouse:
+    case eBuildingType::saltWorks:
     case eBuildingType::fishery:
     case eBuildingType::olivePress:
     case eBuildingType::growersLodge:

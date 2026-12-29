@@ -30,7 +30,7 @@ public:
 
         const auto res = resolution();
         const double mult = res.multiplier();
-        const int rowHeight = mult*23;
+        const int rowHeight = mult*(types.size() > 10 ? 20 : 23);
         const int countWidth = mult*25;
         const int iconsWidth = mult*40;
         const int namesWidth = mult*120;
@@ -248,7 +248,7 @@ public:
             if(tw > name->width()) name->setFontSize(std::max(8, int(13*resolution().multiplier()*name->width()/tw)));
             mRows.push_back({type, cell("", 112, y, 45), cell("", 157, y, 73),
                             cell("", 230, y, 85), cell("", 315, y, 100)});
-            y += 27;
+            y += 22;
         }
         cell("Fresh = average remaining shelf life. Oldest batches go first.", 0, y+5, 415);
         cell("Projected losses assume no deliveries or consumption.", 0, y+30, 415);

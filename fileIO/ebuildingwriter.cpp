@@ -63,6 +63,8 @@ void eBuildingWriter::sWrite(const eBuilding* const b,
     } break;
     case eBuildingType::eliteHousing:
     case eBuildingType::taxOffice:
+    case eBuildingType::saltingHouse:
+    case eBuildingType::saltWorks:
     case eBuildingType::mint:
     case eBuildingType::foundry:
     case eBuildingType::timberMill:

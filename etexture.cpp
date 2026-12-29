@@ -1,6 +1,8 @@
 #include "etexture.h"
 
 #include <algorithm>
+#include <map>
+#include <tuple>
 
 eTexture::eTexture() {}
 
@@ -395,4 +397,37 @@ void eTexture::setParentTexture(const SDL_Rect& rect,
     mY = rect.y;
     mWidth = rect.w;
     mHeight = rect.h;
+}
+
+std::shared_ptr<eTexture> eTexture::tinted(SDL_Renderer* r,
+        const std::shared_ptr<eTexture>& source, SDL_Color color) {
+    if(!source || source->isNull()) return source;
+    using Key = std::tuple<SDL_Renderer*,const eTexture*,int,int,int>;
+    struct Entry { std::shared_ptr<eTexture> source, result; };
+    static std::map<Key,Entry> cache;
+    const Key key{r,source.get(),color.r,color.g,color.b};
+    auto found=cache.find(key);
+    if(found!=cache.end()) return found->second.result;
+    auto result=std::make_shared<eTexture>();
+    if(!result->create(r,source->width(),source->height())) return source;
+    auto target=SDL_GetRenderTarget(r);
+    SDL_Rect viewport,clip;
+    SDL_RenderGetViewport(r,&viewport);SDL_RenderGetClipRect(r,&clip);
+    const auto clipped=SDL_RenderIsClipEnabled(r);
+    float sx,sy;SDL_RenderGetScale(r,&sx,&sy);
+    Uint8 red,green,blue,alpha;SDL_GetRenderDrawColor(r,&red,&green,&blue,&alpha);
+    auto base=source.get();
+    while(base->mFlipTex || base->mParentTex) base=base->mFlipTex ? base->mFlipTex.get() : base->mParentTex.get();
+    Uint8 cr,cg,cb;SDL_GetTextureColorMod(base->mTex,&cr,&cg,&cb);
+    SDL_SetRenderTarget(r,result->tex());
+    SDL_RenderSetScale(r,1,1);SDL_RenderSetViewport(r,nullptr);SDL_RenderSetClipRect(r,nullptr);
+    SDL_SetRenderDrawColor(r,0,0,0,0);SDL_RenderClear(r);
+    source->setColorMod(color.r,color.g,color.b);source->render(r,0,0);
+    source->setColorMod(cr,cg,cb);
+    SDL_SetRenderTarget(r,target);SDL_RenderSetScale(r,sx,sy);
+    SDL_RenderSetViewport(r,&viewport);SDL_RenderSetClipRect(r,clipped?&clip:nullptr);
+    SDL_SetRenderDrawColor(r,red,green,blue,alpha);
+    result->setOffset(source->offsetX(),source->offsetY());
+    cache.emplace(key,Entry{source,result});
+    return result;
 }

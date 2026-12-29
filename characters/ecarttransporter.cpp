@@ -119,6 +119,14 @@ eOverlay eCartTransporter::getSecondaryTexture(const eTileSize size) const {
         case eResourceType::urchin:
             tex = texs.fUrchinCart[oi].getTexture(ci);
             break;
+        case eResourceType::saltedFish:
+            tex = eTexture::tinted(eGameTextures::buildings()[id].fRenderer,
+                texs.fFishCart[oi].getTexture(ci),{180,118,65,255});
+            break;
+        case eResourceType::saltedMeat:
+            tex = eTexture::tinted(eGameTextures::buildings()[id].fRenderer,
+                texs.fMeatCart[oi].getTexture(ci),{115,65,55,255});
+            break;
         case eResourceType::fish:
             tex = texs.fFishCart[oi].getTexture(ci);
             break;
@@ -152,6 +160,7 @@ eOverlay eCartTransporter::getSecondaryTexture(const eTileSize size) const {
         case eResourceType::oliveOil:
             tex = texs.fOliveOilCart[oi].getTexture(ci);
             break;
+        case eResourceType::salt:
         case eResourceType::fleece:
             tex = texs.fFleeceCart[oi].getTexture(ci);
             break;
@@ -323,7 +332,7 @@ int eCartTransporter::loadFrom(eBuildingWithResource& source, eResourceType type
     // take() also updates the building ledger. Keep its original FIFO order
     // until the building tells us how much actually fit.
     if(limit <= 0 || (hasResource() && type != mResourceType)) return 0;
-    auto stock = source.foodStock();
+    auto stock = source.exportStock();
     const int taken = source.take(type, limit);
     stock.remove(type, taken, &mFood);
     setResource(type, mResourceCount + taken);
@@ -394,9 +403,14 @@ void eCartTransporter::read(eReadStream& src) {
     src >> mType;
     eResourceType type;
     src >> type;
+    if(static_cast<int>(type) == 255) type = eResourceType::food;
     setResourceValue(type, count);
     if(src.formatVersion() < eFileFormat::foodStock) mFood.add(type, count);
     src >> mSupports;
+    if(static_cast<int>(mSupports) == 255) mSupports = eResourceType::food;
+    if(mSupports == static_cast<eResourceType>((1 << 22)-1) ||
+       mSupports == static_cast<eResourceType>(((1 << 22)-1) | (1 << 24)))
+        mSupports = eResourceType::allTransportable;
     src >> mSupport;
     src >> mWaiting;
     src >> mIsOx;
