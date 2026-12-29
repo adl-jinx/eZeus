@@ -302,7 +302,7 @@ std::string eBuilding::sNameForBuilding(eBuilding* const b) {
 
 std::string eBuilding::sNameForBuilding(const eBuildingType type) {
     if(type == eBuildingType::saltWorks) return "Salt Works";
-    if(type == eBuildingType::saltingHouse) return "Salting House";
+    if(type == eBuildingType::saltingHouse) return "Salted House";
     int group = 28;
     int string = -1;
     switch(type) {
@@ -823,7 +823,7 @@ void eBuilding::sInfoText(eBuilding* const b,
                           std::string& additionalInfo) {
     if(!b) return;
     if(b->type() == eBuildingType::saltingHouse) {
-        title = "Salting House";
+        title = "Salted House";
         info = "Uses 1 salt and 4 fresh fish or meat to make 4 preserved food. Salted food never expires.";
         employmentInfo = "Connect a road to salt warehouses and food granaries. Recipes alternate when both inputs are available.";
         additionalInfo.clear();

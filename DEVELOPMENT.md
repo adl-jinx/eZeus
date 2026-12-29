@@ -54,7 +54,7 @@ updates and review them before merging.
 
 ## Engine reference
 
-Use the [engine map](docs/ENGINE.md) to trace a feature or the [balance settings index](docs/SETTINGS.md) to find a tunable value and its C++ callers.
+Use the [engine map](docs/ENGINE.md) to trace a feature or the [balance settings index](docs/SETTINGS.md) to find a tunable value and its C++ callers. For new content, follow the [building, resource and sprite guide](docs/ADDING_BUILDINGS_AND_RESOURCES.md) and its [sprite-layer reference](docs/SPRITES.md).
 
 ## Mod Settings
 
@@ -155,9 +155,23 @@ a disposable installation.
 using the existing fishery shoreline placement rules. Its base cost is 80 drachmas,
 it needs 12 workers, and full staffing produces 2 salt per 30 simulated days.
 Connect it to a road network leading to a warehouse that accepts salt. Salt never
-spoils. Salt Works has an original static salt-pan sprite and a salt-sack icon.
+spoils. Salt Works has custom ImageGen salt-pan artwork, a raking worker, and
+salt-sack stock overlays. Salt icons, warehouse piles and basic carts use the
+same sack artwork rather than wool. Both buildings keep their inventory visible
+when shut down; workers appear only while their production conditions are met.
 
-**Industry → Processing → Salting House** reuses the olive press building graphic.
+**Industry → Processing → Salted House** uses the custom salt-curing workshop
+sprite in `assets/buildings/salting-house/`. Its transparent PNGs match the
+winery's two-by-two footprint at all four zoom levels (59×47, 118×94,
+177×141, 236×188). The images are embedded in the binary, so no external
+texture packs need updating. The empty production base is `empty-master.png`;
+`master.png` preserves the first concept with painted-in stock. After editing
+the empty base, run
+`python3 scripts/prepare-salting-house-sprite.py` (requires Pillow) and rebuild.
+Run `python3 scripts/prepare-salt-assets.py` after editing the salt sack,
+Salt Works or worker masters. See [sprite layers](docs/SPRITES.md) for placement,
+animation and inventory rules. The food-spoilage test also checks the salt
+overlays and exports a visual review to `.build/salt-sprite-review/`.
 It needs 12 workers and has a base price of 120 drachmas. Each production cycle
 consumes **4 fresh fish + 1 salt** or **4 fresh meat + 1 salt** and creates **4 salted
 fish** or **4 salted meat**. A fully staffed cycle takes 15 game days by default.
@@ -176,3 +190,9 @@ limits already saved for a commodity are retained.
 Saves written by this version include new resource price entries, building types,
 and production progress. Keep a separate save slot when trying it and use this
 build or a newer compatible build to reload those saves.
+
+## Resource implementation guide
+
+For the ordered resource workflow, code references and an agent handoff template,
+start with [Add a resource to eZeus](docs/new-resource/README.md). The series
+reflects the current local salt artwork and overlay implementation.

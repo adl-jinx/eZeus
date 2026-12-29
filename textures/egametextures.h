@@ -219,6 +219,7 @@ public:
     static void loadRefinery();
     static void loadArtisansGuild();
     static void loadOlivePress();
+    static void loadSaltingHouse();
     static void loadWinery();
     static void loadSculptureStudio();
     static void loadTriremeWharf();

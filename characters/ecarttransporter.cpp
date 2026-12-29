@@ -4,6 +4,7 @@
 #include "buildings/evendor.h"
 
 #include "textures/egametextures.h"
+#include "textures/esalttextures.h"
 
 #include "characters/actions/efollowaction.h"
 #include "engine/egameboard.h"
@@ -161,6 +162,8 @@ eOverlay eCartTransporter::getSecondaryTexture(const eTileSize size) const {
             tex = texs.fOliveOilCart[oi].getTexture(ci);
             break;
         case eResourceType::salt:
+            tex = eSaltTextures::get(size).cart(oi,rCount);
+            break;
         case eResourceType::fleece:
             tex = texs.fFleeceCart[oi].getTexture(ci);
             break;

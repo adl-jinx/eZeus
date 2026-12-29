@@ -4,6 +4,7 @@
 #include "etexturecollection.h"
 
 struct eSpriteData;
+class eSaltTextures;
 
 class eBuildingTextures {
 public:
@@ -18,6 +19,8 @@ public:
     const int fTileW;
     const int fTileH;
     SDL_Renderer* const fRenderer;
+    // Lifetime follows this renderer's other building textures.
+    mutable std::shared_ptr<eSaltTextures> fSaltAssets;
 
     bool fCommonHouseLoaded = false;
     void loadCommonHouse();
@@ -81,6 +84,7 @@ public:
     void loadArtisansGuild();
     bool fOlivePressLoaded = false;
     void loadOlivePress();
+    void loadSaltingHouse();
     bool fWineryLoaded = false;
     void loadWinery();
     bool fSculptureStudioLoaded = false;
@@ -401,6 +405,7 @@ public:
     eTextureCollection fArtisansGuildOverlay;
 
     std::shared_ptr<eTexture> fOlivePress;
+    std::shared_ptr<eTexture> fSaltingHouse;
     eTextureCollection fOlivePressOverlay;
 
     std::shared_ptr<eTexture> fWinery;

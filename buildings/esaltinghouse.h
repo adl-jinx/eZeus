@@ -14,9 +14,12 @@ public:
     int spaceLeft(eResourceType type) const override;
     std::vector<eCartTask> cartTasks() const override;
     std::shared_ptr<eTexture> getTexture(eTileSize size) const override;
+    std::vector<eOverlay> getOverlays(eTileSize size) const override;
+    bool working() const;
     void read(eReadStream& src) override;
     void write(eWriteStream& dst) const override;
 private:
+    eResourceType processingResource() const;
     std::map<eResourceType,int> mStock;
     stdptr<eCartTransporter> mSupply, mDelivery;
     double mProcess = 0;

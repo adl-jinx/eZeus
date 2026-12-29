@@ -1262,6 +1262,12 @@ void eGameTextures::loadOlivePress() {
     });
 }
 
+void eGameTextures::loadSaltingHouse() {
+    loadTexture([](const int i) {
+        sBuildingTextures[i].loadSaltingHouse();
+    });
+}
+
 void eGameTextures::loadWinery() {
     loadTexture([](const int i) {
         auto& c = sBuildingTextures[i];

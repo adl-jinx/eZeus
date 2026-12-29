@@ -3,6 +3,8 @@
 #include "buildings/egranary.h"
 #include "buildings/ewarehouse.h"
 #include "buildings/ewinery.h"
+#include "buildings/esaltinghouse.h"
+#include "textures/egametextures.h"
 #include "engine/egameboard.h"
 #include "enumbers.h"
 #include "fileIO/estreams.h"
@@ -21,6 +23,28 @@ void testFoodSpoilage() {
     board.initialize(24, 24);
     const auto id = eCityId::city0;
     if(!board.boardCityWithId(id)) board.addCityToBoard(id);
+    // The custom sprite is independent of the installed .e texture packs,
+    // including the two larger zoom levels absent from the test installation.
+    auto renderer = eGameTextures::buildings()[0].fRenderer;
+    for(int zoom = 1; zoom <= 4; ++zoom) {
+        eBuildingTextures graphics(60*zoom/2, 15*zoom, renderer);
+        graphics.loadSaltingHouse();
+        auto texture = graphics.fSaltingHouse;
+        assert(texture && !texture->isNull());
+        assert(texture->width() == 59*zoom);
+        assert(texture->height() == 47*zoom);
+        assert(texture->offsetX() == 0 && texture->offsetY() == 0);
+        graphics.loadSaltingHouse();
+        assert(graphics.fSaltingHouse == texture);
+    }
+    eSaltingHouse saltingHouse(board, id);
+    assert(saltingHouse.spanW() == 2 && saltingHouse.spanH() == 2);
+    for(auto size : {eTileSize::s15, eTileSize::s30}) {
+        const auto texture = saltingHouse.getTexture(size);
+        assert(texture && !texture->isNull());
+        assert(texture == eGameTextures::buildings()[int(size)].fSaltingHouse);
+        assert(texture != eGameTextures::buildings()[int(size)].fOlivePress);
+    }
     eGranary granary(board, id), second(board, id);
     eCartTransporter cart(board);
     cart.setBothCityIds(id);

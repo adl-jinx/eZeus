@@ -1,0 +1,10 @@
+Generated with the built-in image generator.
+
+Use case: stylized-concept.
+Asset type: single transparent isometric building sprite for the eZeus city-building game.
+Primary request: create ONE "Salted House": an ancient Greek salt-curing workshop for preserving fish, using the two reference sprites as the visual style and scale guides.
+Input images: image 1 (urchinQuay.png) is a reference for the timber work platforms, fishing-industry materials, and isometric perspective. Image 2 (winery.png) is a reference for a compact ancient Greek production workshop, stone walls, sheltered work area, pottery, and warm colors. They are references, not images to paste side by side.
+Subject: one cohesive small salt-curing house, a low cream stone workshop with a modest weathered terracotta-tile roof over part of it, an open timber awning over the working area, shallow salting troughs containing a few fish, conspicuous small piles of white salt and two open salt sacks, a few storage amphorae. Keep the details sparse and readable at small game-sprite resolution. Land-based workshop on a compact rhombus footprint, not a dock.
+Style: very closely match the reference images' late-1990s pre-rendered isometric pixel-art sprites: low-resolution textured materials, crisp pixel-scale details, warm ochre stone and brown timber, restrained colors, same camera elevation and two-to-one isometric ground diagonals, sunlight from upper left and shaded right faces. No modern objects.
+Composition: a single isolated complete building with its compact diamond-shaped ground footprint fully visible, centered, modest transparent padding around every edge. No additional buildings, landscape, people, words, labels, borders, or watermark. No perspective horizon or depth-of-field. Keep building mass and proportions comparable to the winery.
+Output: true RGBA transparent background outside the footprint, with clean silhouette and no baked checkerboard. Produce a production sprite, not a scene or concept-art presentation.

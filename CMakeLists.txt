@@ -858,6 +858,10 @@ add_executable(eZeus
     widgets/emodsettingspanel.cpp
     enumbers.cpp
     engine/efoodstock.h
+    spriteData/saltingHouseImages.h
+    spriteData/saltImages.h
+    textures/esalttextures.h
+    textures/esalttextures.cpp
     buildings/esaltinghouse.h
     buildings/esaltworks.h
     emodsettings.h

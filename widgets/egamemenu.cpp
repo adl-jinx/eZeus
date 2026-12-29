@@ -463,7 +463,7 @@ void eGameMenu::initialize(eGameBoard* const b,
     const auto r2 = [this, cmx, cmy, r2spr]() {
         openBuildWidget(cmx, cmy, r2spr);
     };
-    const std::vector<eSPR> p2spr = {eSPR{eBuildingMode::saltingHouse, "Salting House"},
+    const std::vector<eSPR> p2spr = {eSPR{eBuildingMode::saltingHouse, "Salted House"},
                                      eSPR{eBuildingMode::winery, eLanguage::zeusText(28, 53)},
                                      eSPR{eBuildingMode::olivePress, eLanguage::zeusText(28, 54)},
                                      eSPR{eBuildingMode::sculptureStudio, eLanguage::zeusText(28, 55)}};

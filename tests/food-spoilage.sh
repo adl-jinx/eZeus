@@ -19,6 +19,7 @@ cat > "$tmp/check.cpp" <<'CPP'
 #undef main
 #include <cassert>
 void testFoodSpoilage();
+void testSaltOverlays();
 int main() {
     assert(init());
     eGameDir::initialize();
@@ -31,6 +32,7 @@ int main() {
     std::string text;
     while(!eGameTextures::loadNextMenu(settings, text)) {}
     while(!eGameTextures::loadNextGame(settings, text)) {}
+    testSaltOverlays();
     testFoodSpoilage();
 }
 CPP
@@ -43,8 +45,8 @@ for file in *.o; do
     objects+=("$file")
 done
 clang++ -std=c++17 -I"$root" -I/opt/homebrew/include -I/opt/homebrew/include/SDL2 \
-    "$tmp/check.cpp" "$tmp/window.cpp" "$root/tests/food-spoilage.cc" "${objects[@]}" \
+    "$tmp/check.cpp" "$tmp/window.cpp" "$root/tests/food-spoilage.cc" "$root/tests/salt-overlays.cc" "${objects[@]}" \
     -L/opt/homebrew/lib -lSDL2 -lSDL2_image -lSDL2_mixer -lSDL2_ttf -o "$tmp/eZeus/Bin/check"
 cd "$tmp"
-SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy DYLD_LIBRARY_PATH=/opt/homebrew/lib ./eZeus/Bin/check
-echo "Food spoilage tests passed."
+EZEUS_SPRITE_REVIEW_DIR="$root/.build/salt-sprite-review" SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy DYLD_LIBRARY_PATH=/opt/homebrew/lib ./eZeus/Bin/check
+echo "Food spoilage and salt overlay tests passed."

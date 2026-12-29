@@ -136,6 +136,7 @@
 #include "spriteData/winery30.h"
 #include "spriteData/winery45.h"
 #include "spriteData/winery60.h"
+#include "spriteData/saltingHouseImages.h"
 
 #include "spriteData/sculptureStudio15.h"
 #include "spriteData/sculptureStudio30.h"
@@ -897,6 +898,7 @@ void eBuildingTextures::loadAll() {
     loadFoundry();
     loadArtisansGuild();
     loadOlivePress();
+    loadSaltingHouse();
     loadWinery();
     loadSculptureStudio();
     loadTriremeWharf();
@@ -1693,6 +1695,30 @@ void eBuildingTextures::loadOlivePress() {
     for(int i = 61; i < 73; i++) {
         loader.load(60, i, fOlivePressOverlay);
     }
+}
+
+void eBuildingTextures::loadSaltingHouse() {
+    if(fSaltingHouse) return;
+    // Embed the custom PNGs so installations do not need modified .e packs.
+    using namespace eSaltingHouseImages;
+    const unsigned char* data = nullptr;
+    int bytes = 0;
+    switch(fTileH) {
+    case 15: data = s15; bytes = sizeof(s15); break;
+    case 30: data = s30; bytes = sizeof(s30); break;
+    case 45: data = s45; bytes = sizeof(s45); break;
+    case 60: data = s60; bytes = sizeof(s60); break;
+    default: return;
+    }
+    auto rw = SDL_RWFromConstMem(data, bytes);
+    if(!rw) return;
+    auto surface = IMG_Load_RW(rw, 1);
+    if(!surface) {
+        SDL_Log("Could not load Salted House sprite: %s", IMG_GetError());
+        return;
+    }
+    auto texture = std::make_shared<eTexture>();
+    if(texture->load(fRenderer, surface)) fSaltingHouse = texture;
 }
 
 void eBuildingTextures::loadWinery() {

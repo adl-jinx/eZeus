@@ -1,6 +1,7 @@
 #include "ewarehousebase.h"
 
 #include "textures/egametextures.h"
+#include "textures/esalttextures.h"
 
 #include <algorithm>
 
@@ -67,6 +68,8 @@ void eWarehouseBase::getSpaceOverlays(const eTileSize size,
             o.fTex = texs.fWarehouseOlives.getTexture(texId);
             break;
         case eResourceType::salt:
+            o.fTex = eSaltTextures::get(size).warehouse(count);
+            break;
         case eResourceType::fleece:
             o.fTex = texs.fWarehouseFleece.getTexture(texId);
             break;

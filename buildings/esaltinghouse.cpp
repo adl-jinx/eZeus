@@ -1,6 +1,7 @@
 #include "esaltinghouse.h"
 #include "enumbers.h"
 #include "textures/egametextures.h"
+#include "textures/esalttextures.h"
 #include "fileIO/estreams.h"
 #include <algorithm>
 
@@ -13,7 +14,8 @@ bool output(R type) { return type == R::saltedFish || type == R::saltedMeat; }
 
 eSaltingHouse::eSaltingHouse(eGameBoard& board, eCityId city) :
     eEmployingBuilding(board, eBuildingType::saltingHouse, 2, 2, eNumbers::sSaltingHouseWorkers, city) {
-    eGameTextures::loadOlivePress();
+    eGameTextures::loadSaltingHouse();
+    setOverlayEnabledFunc([]() { return true; });
 }
 eSaltingHouse::~eSaltingHouse() {
     if(mSupply) mSupply->kill();
@@ -67,10 +69,8 @@ void eSaltingHouse::timeChanged(int by) {
         if(eNumbers::sSaltingHouseEnabled && !mSupply) mSupply = spawnCart(eCartActionTypeSupport::take);
         if(!mDelivery) mDelivery = spawnCart(eCartActionTypeSupport::give);
     }
-    if(enabled() && eNumbers::sSaltingHouseEnabled && effectiveness()>0) {
-        const R preferred = mPreferMeat ? R::meat : R::fish;
-        const R alternative = mPreferMeat ? R::fish : R::meat;
-        const R raw = count(preferred)>=4 ? preferred : alternative;
+    if(working()) {
+        const R raw = processingResource();
         const R preserved = raw == R::fish ? R::saltedFish : R::saltedMeat;
         if(count(R::salt)>=1 && count(raw)>=4 && spaceLeft(preserved)>=4) {
             mProcess += by*effectiveness()/std::max(1.0, double(eNumbers::sDayLength)*eNumbers::sSaltingHouseDays);
@@ -84,7 +84,29 @@ void eSaltingHouse::timeChanged(int by) {
     eEmployingBuilding::timeChanged(by);
 }
 std::shared_ptr<eTexture> eSaltingHouse::getTexture(eTileSize size) const {
-    return eGameTextures::buildings()[int(size)].fOlivePress;
+    return eGameTextures::buildings()[int(size)].fSaltingHouse;
+}
+eResourceType eSaltingHouse::processingResource() const {
+    const R preferred = mPreferMeat ? R::meat : R::fish;
+    return count(preferred)>=4 ? preferred : (mPreferMeat ? R::fish : R::meat);
+}
+bool eSaltingHouse::working() const {
+    const R raw = processingResource();
+    const R product = raw==R::fish ? R::saltedFish : R::saltedMeat;
+    return enabled() && eNumbers::sSaltingHouseEnabled && effectiveness()>0 &&
+           count(R::salt)>=1 && count(raw)>=4 && spaceLeft(product)>=4;
+}
+std::vector<eOverlay> eSaltingHouse::getOverlays(eTileSize size) const {
+    auto& art = eSaltTextures::get(size);
+    std::vector<eOverlay> overlays;
+    for(auto type : goods) {
+        if(type==R::salt) continue;
+        const int amount = count(type);
+        if(amount>0) overlays.push_back({0,0,art.houseStock(type,amount),true});
+    }
+    if(working()) overlays.push_back({0,0,art.worker(false,(textureTime()/6)%4),true});
+    if(count(R::salt)>0) overlays.push_back({0,0,art.houseStock(R::salt,count(R::salt)),true});
+    return overlays;
 }
 void eSaltingHouse::read(eReadStream& src) {
     eEmployingBuilding::read(src);

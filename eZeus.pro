@@ -39,6 +39,7 @@ unix:!macx {
 LIBS += -lSDL2 -lSDL2_image -lSDL2_ttf -lSDL2_mixer
 
 SOURCES += \
+        textures/esalttextures.cpp \
         audio/egodsounds.cpp \
         audio/eherosounds.cpp \
         audio/emonstersounds.cpp \
@@ -1139,6 +1140,9 @@ HEADERS += \
     engine/thread/ethreaddata.h \
     engine/thread/ethreadtile.h \
     engine/efoodstock.h \
+    spriteData/saltingHouseImages.h \
+    spriteData/saltImages.h \
+    textures/esalttextures.h \
     buildings/esaltinghouse.h \
     buildings/esaltworks.h \
     emodsettings.h \

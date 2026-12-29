@@ -59,3 +59,9 @@ Before running eZeus binary make sure to setup all files as specified in **How T
 ## Authors
 
 **Maurycy Liebner** - 2021 - 2025 - [MaurycyLiebner](https://github.com/MaurycyLiebner)
+
+## Mod development
+
+Start with the [new-resource guide](docs/new-resource/README.md) for numbered
+implementation steps, source references and an agent handoff template. See
+[DEVELOPMENT.md](DEVELOPMENT.md) for the local build and testing workflow.

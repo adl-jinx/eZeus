@@ -1,12 +1,20 @@
 #include "ebinaryimageloader.h"
 
 #include <fstream>
+#include <vector>
 
 #include "esplitbinary.h"
 #include "egamedir.h"
 
 std::shared_ptr<eTexture> eBinaryImageLoader::load(SDL_Renderer* const r,
                                                    const std::string& path) {
+    const auto surf = loadSurface(path);
+    if(!surf) return nullptr;
+    const auto tex = std::make_shared<eTexture>();
+    return tex->load(r, surf) ? tex : nullptr;
+}
+
+SDL_Surface* eBinaryImageLoader::loadSurface(const std::string& path) {
     const auto it = eBinaryDataMap.find(path);
     if(it == eBinaryDataMap.end()) {
         printf("Could not find '%s' image\n", path.c_str());
@@ -38,21 +46,17 @@ std::shared_ptr<eTexture> eBinaryImageLoader::load(SDL_Renderer* const r,
         return nullptr;
     }
 
-    const auto data = new char[bd.fSize];
+    std::vector<char> data(bd.fSize);
     file.seekg(bd.fPos);
-    file.read(data, bd.fSize);
+    if(!file.read(data.data(), bd.fSize)) return nullptr;
     file.close();
-    const auto rw = SDL_RWFromMem(data, bd.fSize);
-    const auto surf = IMG_Load_RW(rw, SDL_FALSE);
+    const auto rw = SDL_RWFromMem(data.data(), bd.fSize);
+    if(!rw) return nullptr;
+    const auto surf = IMG_Load_RW(rw, SDL_TRUE);
     if(!surf) {
         printf("Unable to load image %s! SDL_image Error: %s\n",
                path.c_str(), IMG_GetError());
         return nullptr;
     }
-    delete[] data;
-
-    const auto tex = std::make_shared<eTexture>();
-    tex->load(r, surf);
-
-    return tex;
+    return surf;
 }
